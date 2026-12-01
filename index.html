@@ -320,6 +320,28 @@
   .btn-sm { padding: 5px 8px; font-size: 0.76rem; }
   .btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
 
+  /* Botão pequeno Maps na Agenda */
+  .btn-maps {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 0.67rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .btn-maps:active {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+
   /* Excel-style Tables */
   .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-subtle); }
   table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
@@ -1143,6 +1165,14 @@
 
       <div class="update-item">
         <div class="update-date">NOVO RECURSO</div>
+        <div class="update-title">Botão "Maps" Direto na Agenda</div>
+        <div class="update-desc">
+          Na aba <strong>Agenda</strong>, cada serviço aprovado agora exibe um botão <strong>Maps</strong> logo abaixo do nome do cliente. Ao clicar, o aplicativo do Google Maps abre direto no endereço do atendimento.
+        </div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">VISUAL PERSONALIZÁVEL</div>
         <div class="update-title">Seletor de Paleta de Cores (3 Temas)</div>
         <div class="update-desc">
           Use o botão de paleta no topo para alternar entre <strong>Doutor Limpeza (Preto & Verde Neon)</strong>, <strong>Azul Higienização (Claro)</strong> e <strong>Azul Noturno</strong>. A imagem enviada no WhatsApp acompanha o tema escolhido!
@@ -1188,8 +1218,8 @@
       <div class="tut-step">
         <div class="tut-num">3</div>
         <div class="tut-body">
-          <h4>Gerenciar Horários Livres e Enviar Direto no WhatsApp</h4>
-          <p>Na aba <strong>Agenda</strong>, toque em qualquer horário livre para bloquear como <em>Ocupado</em>. Use o botão <strong>Print Agenda Livre (WhatsApp)</strong> para enviar sua grade da semana direto no WhatsApp.</p>
+          <h4>Gerenciar Horários Livres e Abrir Rota no Maps</h4>
+          <p>Na aba <strong>Agenda</strong>, toque em qualquer horário livre para bloquear como <em>Ocupado</em>. Nos serviços aprovados abaixo da grade, toque no botão <strong>Maps</strong> abaixo do nome do cliente para abrir a rota direto no aplicativo.</p>
         </div>
       </div>
 
@@ -1552,6 +1582,53 @@
     return `${d}/${m}/${y.slice(2)}`;
   };
 
+  // ==================== ABRIR GOOGLE MAPS DIRETO NO APLICATIVO ====================
+  function obterEnderecoOrcamento(o) {
+    if (o && o.end && o.end.trim()) return o.end.trim();
+    const nome = (o?.nome || '').trim().toLowerCase();
+    const tel = String(o?.tel || '').replace(/\D/g, '');
+    const cli = Object.values(dbData.clientes || {}).find(c => {
+      const cTel = String(c.tel || '').replace(/\D/g, '');
+      if (tel.length >= 8 && cTel === tel) return true;
+      return (c.nome || '').trim().toLowerCase() === nome;
+    });
+    return (cli && cli.end) ? cli.end.trim() : '';
+  }
+
+  function abrirNoMaps(e, orcId) {
+    if (e) e.stopPropagation();
+    const o = (dbData.orcamentos || {})[orcId];
+    const endereco = obterEnderecoOrcamento(o);
+    if (!endereco) {
+      alert('Este cliente ainda não possui endereço cadastrado. Edite o orçamento ou o cadastro do cliente para informar o endereço.');
+      return;
+    }
+
+    const query = encodeURIComponent(endereco);
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (isAndroid) {
+      // Abre diretamente o aplicativo Google Maps no Android
+      window.location.href = `geo:0,0?q=${query}`;
+      setTimeout(() => {
+        if (!document.hidden) {
+          window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank');
+        }
+      }, 600);
+    } else if (isIOS) {
+      // Tenta abrir o app Google Maps no iOS com fallback para Apple Maps / Web
+      window.location.href = `comgooglemaps://?q=${query}`;
+      setTimeout(() => {
+        if (!document.hidden) {
+          window.open(`https://maps.google.com/?q=${query}`, '_blank');
+        }
+      }, 600);
+    } else {
+      window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank');
+    }
+  }
+
   // ==================== AGENDA VISUAL & BLOQUEIOS ====================
   function getDiasSemanaAtual() {
     const dias = [];
@@ -1650,13 +1727,26 @@
     if (listaAprovados.length === 0) {
       tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:14px;">Nenhum orçamento aprovado agendado ainda.</td></tr>';
     } else {
-      tbody.innerHTML = listaAprovados.map(o => `
+      tbody.innerHTML = listaAprovados.map(o => {
+        const endCliente = obterEnderecoOrcamento(o);
+        return `
         <tr onclick="carregarOrcamento('${o.id}')" style="cursor:pointer;">
           <td style="white-space:nowrap;"><strong>${fmtDataBR(o.data)}</strong><br><span style="font-size:0.75rem;color:var(--accent);font-weight:800;">${o.hora || '09:00'}</span></td>
-          <td><strong>${o.nome}</strong><br><span style="font-size:0.75rem;color:var(--muted);">${(o.itens || []).map(i => i.desc).join(', ')}</span></td>
+          <td>
+            <strong>${o.nome}</strong>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn-maps" onclick="abrirNoMaps(event, '${o.id}')" title="${endCliente ? 'Abrir rota para: ' + endCliente : 'Endereço não cadastrado'}">
+                <svg style="width:10px;height:10px;fill:currentColor;" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                Maps
+              </button>
+              ${endCliente ? `<span style="font-size:0.69rem;color:var(--text-soft);">${endCliente}</span>` : ''}
+            </div>
+            <span style="font-size:0.74rem;color:var(--muted);display:block;margin-top:2px;">${(o.itens || []).map(i => i.desc).join(', ')}</span>
+          </td>
           <td class="num">${fmtMoeda(o.total)}</td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
     }
   }
 
