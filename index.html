@@ -5,51 +5,173 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Doutor Limpeza - Orçamentos, Agenda & Financeiro</title>
 <style>
-  :root {
+  /* ==================== TEMA 1: DOUTOR LIMPEZA (ANEXO - PRETO + VERDE NEON) ==================== */
+  :root, [data-theme="neon"] {
     --primary: #141615;
     --primary-dark: #0a0a0a;
     --accent: #8ce600;
+    --accent-contrast: #090a09;
+    --accent-glow: rgba(140, 230, 0, 0.25);
+    --accent-soft: rgba(140, 230, 0, 0.14);
+    --accent-soft-hover: rgba(140, 230, 0, 0.28);
+    --accent-border: rgba(140, 230, 0, 0.45);
     --lime: #8ce600;
     --lime-dark: #6bb300;
     --bg: #0c0d0c;
+    --header-bg: linear-gradient(180deg, #161917 0%, #0e100f 100%);
     --card: #161817;
     --card-alt: #1e211f;
+    --surface-subtle: #111312;
+    --surface-row-alt: #151816;
+    --input-bg: #101211;
+    --input-border: #353b37;
     --text: #f8fafc;
+    --text-strong: #ffffff;
+    --text-soft: #cbd5e1;
     --muted: #9ca3af;
     --border: #2d322f;
+    --row-border: #232825;
     --green: #8ce600;
     --green-bg: rgba(140, 230, 0, 0.14);
     --red: #f87171;
     --red-bg: rgba(239, 68, 68, 0.16);
+    --red-border: rgba(239, 68, 68, 0.45);
+    --red-text: #fca5a5;
     --blue: #8ce600;
     --blue-bg: rgba(140, 230, 0, 0.14);
     --amber: #fbbf24;
     --amber-bg: rgba(251, 191, 36, 0.15);
+    --amber-border: rgba(251, 191, 36, 0.4);
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
 
-  /* Header & Tabs (Identidade Visual Dark + Verde Neon) */
+  /* ==================== TEMA 2: AZUL HIGIENIZAÇÃO (CLARO / CLEAN) ==================== */
+  [data-theme="clean"] {
+    --primary: #ffffff;
+    --primary-dark: #f1f5f9;
+    --accent: #0284c7;
+    --accent-contrast: #ffffff;
+    --accent-glow: rgba(2, 132, 199, 0.2);
+    --accent-soft: rgba(2, 132, 199, 0.1);
+    --accent-soft-hover: rgba(2, 132, 199, 0.22);
+    --accent-border: rgba(2, 132, 199, 0.45);
+    --lime: #0284c7;
+    --lime-dark: #0369a1;
+    --bg: #f1f5f9;
+    --header-bg: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    --card: #ffffff;
+    --card-alt: #e2e8f0;
+    --surface-subtle: #f8fafc;
+    --surface-row-alt: #f1f5f9;
+    --input-bg: #ffffff;
+    --input-border: #cbd5e1;
+    --text: #0f172a;
+    --text-strong: #0f172a;
+    --text-soft: #334155;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --row-border: #e2e8f0;
+    --green: #16a34a;
+    --green-bg: rgba(22, 163, 74, 0.12);
+    --red: #dc2626;
+    --red-bg: rgba(220, 38, 38, 0.1);
+    --red-border: rgba(220, 38, 38, 0.35);
+    --red-text: #b91c1c;
+    --blue: #0284c7;
+    --blue-bg: rgba(2, 132, 199, 0.12);
+    --amber: #d97706;
+    --amber-bg: rgba(217, 119, 6, 0.12);
+    --amber-border: rgba(217, 119, 6, 0.35);
+  }
+
+  /* ==================== TEMA 3: AZUL NOTURNO (DARK OCEAN) ==================== */
+  [data-theme="ocean"] {
+    --primary: #0f172a;
+    --primary-dark: #090d16;
+    --accent: #38bdf8;
+    --accent-contrast: #082f49;
+    --accent-glow: rgba(56, 189, 248, 0.25);
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --accent-soft-hover: rgba(56, 189, 248, 0.26);
+    --accent-border: rgba(56, 189, 248, 0.45);
+    --lime: #38bdf8;
+    --lime-dark: #0284c7;
+    --bg: #0b1120;
+    --header-bg: linear-gradient(180deg, #131c31 0%, #0b1120 100%);
+    --card: #131c31;
+    --card-alt: #1e293b;
+    --surface-subtle: #0f172a;
+    --surface-row-alt: #162038;
+    --input-bg: #0f172a;
+    --input-border: #334155;
+    --text: #f8fafc;
+    --text-strong: #ffffff;
+    --text-soft: #cbd5e1;
+    --muted: #94a3b8;
+    --border: #26334d;
+    --row-border: #1e293b;
+    --green: #34d399;
+    --green-bg: rgba(52, 211, 153, 0.14);
+    --red: #f87171;
+    --red-bg: rgba(248, 113, 113, 0.16);
+    --red-border: rgba(248, 113, 113, 0.45);
+    --red-text: #fca5a5;
+    --blue: #38bdf8;
+    --blue-bg: rgba(56, 189, 248, 0.14);
+    --amber: #fbbf24;
+    --amber-bg: rgba(251, 191, 36, 0.15);
+    --amber-border: rgba(251, 191, 36, 0.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 80px; transition: background 0.2s, color 0.2s; }
+
+  /* Header & Tabs */
   header {
-    background: linear-gradient(180deg, #161917 0%, #0e100f 100%);
+    background: var(--header-bg);
     color: var(--text);
     padding: 10px 14px;
     position: sticky;
     top: 0;
     z-index: 100;
-    border-bottom: 2px solid var(--lime);
-    box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+    border-bottom: 2px solid var(--accent);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.28);
   }
-  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
   .brand-wrap { display: flex; flex-direction: column; }
-  .brand { font-size: 1.2rem; font-weight: 900; letter-spacing: 0.5px; color: var(--lime); text-shadow: 0 0 12px rgba(140, 230, 0, 0.25); }
-  .brand-sub { font-size: 0.78rem; color: #ffffff; font-weight: 700; margin-top: 2px; display: flex; align-items: center; gap: 5px; }
+  .brand { font-size: 1.18rem; font-weight: 900; letter-spacing: 0.5px; color: var(--accent); text-shadow: 0 0 12px var(--accent-glow); }
+  .brand-sub { font-size: 0.76rem; color: var(--text-strong); font-weight: 700; margin-top: 2px; display: flex; align-items: center; gap: 5px; }
   .brand-row { display: flex; align-items: center; gap: 8px; position: relative; }
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+
+  .theme-btn {
+    background: var(--card-alt);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .theme-btn:active { transform: scale(0.96); }
+  .theme-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+    border: 1px solid var(--text-strong);
+  }
+
   .notif-wrap { position: relative; display: inline-flex; align-items: center; }
   .notif-btn {
-    background: #1f2421;
-    border: 1px solid #353b37;
-    color: var(--lime);
+    background: var(--card-alt);
+    border: 1px solid var(--input-border);
+    color: var(--accent);
     border-radius: 50%;
     width: 28px;
     height: 28px;
@@ -60,7 +182,7 @@
     position: relative;
     padding: 0;
   }
-  .notif-btn:active { background: #2b312d; }
+  .notif-btn:active { opacity: 0.85; }
   .notif-count {
     position: absolute;
     top: -4px;
@@ -76,7 +198,7 @@
     display: none;
     align-items: center;
     justify-content: center;
-    border: 1.5px solid #141615;
+    border: 1.5px solid var(--primary);
   }
   .notif-dropdown {
     display: none;
@@ -85,18 +207,18 @@
     left: 0;
     width: 285px;
     max-width: 86vw;
-    background: #181b19;
+    background: var(--card);
     color: var(--text);
     border-radius: 10px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.65);
-    border: 1px solid var(--lime);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    border: 1px solid var(--accent);
     z-index: 300;
     overflow: hidden;
   }
   .notif-dropdown.open { display: block; }
   .notif-header {
-    background: #212623;
-    color: var(--lime);
+    background: var(--card-alt);
+    color: var(--accent);
     padding: 8px 12px;
     font-size: 0.76rem;
     font-weight: 800;
@@ -120,18 +242,18 @@
     cursor: pointer;
     font-size: 0.78rem;
   }
-  .notif-item:hover, .notif-item:active { background: #232925; }
+  .notif-item:hover, .notif-item:active { background: var(--card-alt); }
   .notif-item:last-child { border-bottom: none; }
   .notif-empty { padding: 14px; text-align: center; color: var(--muted); font-size: 0.78rem; }
-  .sync-badge { font-size: 0.72rem; padding: 3px 8px; border-radius: 12px; background: #1f2421; color: var(--muted); font-weight: 700; }
-  .sync-ok { background: var(--green-bg); color: var(--lime); border: 1px solid rgba(140, 230, 0, 0.45); }
-  .sync-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.4); }
+  .sync-badge { font-size: 0.7rem; padding: 4px 8px; border-radius: 12px; background: var(--card-alt); color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .sync-ok { background: var(--green-bg); color: var(--green); border: 1px solid var(--accent-border); }
+  .sync-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
 
   .tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
   .tab-btn {
-    background: #1c201e;
-    border: 1px solid #2d3330;
-    color: #cbd5e1;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
     padding: 7px 2px;
     border-radius: 6px;
     font-weight: 700;
@@ -141,9 +263,9 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .tab-btn.active { background: var(--lime); border-color: var(--lime); color: #090a09; font-weight: 900; }
-  .tab-new { border: 1px solid rgba(140, 230, 0, 0.5); color: var(--lime); background: rgba(140, 230, 0, 0.08); }
-  .tab-new.active { background: var(--lime); color: #090a09; }
+  .tab-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); font-weight: 900; }
+  .tab-new { border: 1px solid var(--accent-border); color: var(--accent); background: var(--accent-soft); }
+  .tab-new.active { background: var(--accent); color: var(--accent-contrast); }
 
   /* Containers */
   .container { max-width: 720px; margin: 0 auto; padding: 12px; }
@@ -156,9 +278,9 @@
     padding: 14px;
     margin-bottom: 12px;
     border: 1px solid var(--border);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
   }
-  .card-title { font-size: 0.9rem; font-weight: 800; color: var(--lime); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--border); padding-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .card-title { font-size: 0.9rem; font-weight: 800; color: var(--accent); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--border); padding-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 
   /* Forms */
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -168,13 +290,13 @@
   input, select, textarea {
     width: 100%;
     padding: 9px 10px;
-    border: 1px solid #353b37;
+    border: 1px solid var(--input-border);
     border-radius: 6px;
     font-size: 0.92rem;
-    background: #101211;
-    color: #ffffff;
+    background: var(--input-bg);
+    color: var(--text-strong);
   }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--lime); box-shadow: 0 0 0 2px rgba(140, 230, 0, 0.18); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 
   /* Buttons */
   .btn {
@@ -189,21 +311,21 @@
     justify-content: center;
     gap: 5px;
   }
-  .btn-primary { background: #232825; border: 1px solid var(--lime); color: var(--lime); width: 100%; font-weight: 800; }
-  .btn-primary:active { background: #2e3531; }
-  .btn-accent { background: var(--lime); color: #0a0b0a; font-weight: 900; }
-  .btn-accent:active { background: #78c400; }
+  .btn-primary { background: var(--card-alt); border: 1px solid var(--accent); color: var(--accent); width: 100%; font-weight: 800; }
+  .btn-primary:active { opacity: 0.85; }
+  .btn-accent { background: var(--accent); color: var(--accent-contrast); font-weight: 900; }
+  .btn-accent:active { opacity: 0.88; }
   .btn-whatsapp { background: #25D366; color: #ffffff; font-weight: 900; width: 100%; font-size: 0.92rem; padding: 12px; }
-  .btn-outline { background: #1d211f; border: 1px solid #3a403c; color: #e2e8f0; }
+  .btn-outline { background: var(--card-alt); border: 1px solid var(--input-border); color: var(--text); }
   .btn-sm { padding: 5px 8px; font-size: 0.76rem; }
-  .btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.3); }
+  .btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
 
   /* Excel-style Tables */
-  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; background: #111312; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-subtle); }
   table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
   th {
-    background: #1c201e;
-    color: var(--lime);
+    background: var(--card-alt);
+    color: var(--accent);
     font-weight: 800;
     text-align: left;
     padding: 8px 6px;
@@ -211,18 +333,18 @@
     position: sticky;
     top: 0;
   }
-  td { padding: 7px 6px; border-bottom: 1px solid #232825; vertical-align: middle; color: #f1f5f9; }
-  tr:nth-child(even) { background: #151816; }
+  td { padding: 7px 6px; border-bottom: 1px solid var(--row-border); vertical-align: middle; color: var(--text); }
+  tr:nth-child(even) { background: var(--surface-row-alt); }
   .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
-  .val-pos { color: var(--lime); font-weight: 800; }
+  .val-pos { color: var(--green); font-weight: 800; }
   .val-neg { color: var(--red); font-weight: 800; }
-  .val-profit { color: var(--lime); font-weight: 800; }
+  .val-profit { color: var(--accent); font-weight: 800; }
   .val-future { color: var(--amber); font-weight: 800; }
 
   /* Quote Total Box */
   .total-box {
-    background: rgba(140, 230, 0, 0.1);
-    border: 2px solid var(--lime);
+    background: var(--accent-soft);
+    border: 2px solid var(--accent);
     border-radius: 8px;
     padding: 12px;
     margin: 12px 0;
@@ -230,8 +352,8 @@
     justify-content: space-between;
     align-items: center;
   }
-  .total-label { font-size: 0.85rem; font-weight: 800; color: var(--lime); }
-  .total-value { font-size: 1.4rem; font-weight: 900; color: #ffffff; }
+  .total-label { font-size: 0.85rem; font-weight: 800; color: var(--accent); }
+  .total-value { font-size: 1.4rem; font-weight: 900; color: var(--text-strong); }
 
   /* KPI Cards */
   .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
@@ -243,9 +365,9 @@
   /* Badges de Pagamento e Extrato */
   .pay-chip {
     display: inline-block;
-    background: #202522;
-    color: var(--lime);
-    border: 1px solid #353d38;
+    background: var(--card-alt);
+    color: var(--accent);
+    border: 1px solid var(--border);
     padding: 2px 7px;
     border-radius: 12px;
     font-size: 0.7rem;
@@ -257,9 +379,9 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #1d211f;
-    border: 1px solid #353b37;
-    color: #f1f5f9;
+    background: var(--card-alt);
+    border: 1px solid var(--input-border);
+    color: var(--text);
     padding: 5px 9px;
     border-radius: 20px;
     font-size: 0.78rem;
@@ -286,8 +408,8 @@
     margin-bottom: 10px;
   }
   .resumo-pag-pill {
-    background: #1c201e;
-    border: 1px solid #333935;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
     border-radius: 6px;
     padding: 5px 8px;
     font-size: 0.74rem;
@@ -296,18 +418,18 @@
 
   /* ==================== ABA NEW (NOVIDADES & TUTORIAL) ==================== */
   .new-hero {
-    background: linear-gradient(135deg, #181d1a 0%, #101311 100%);
+    background: var(--header-bg);
     color: var(--text);
     border-radius: 10px;
     padding: 14px;
     margin-bottom: 12px;
-    border: 1px solid rgba(140, 230, 0, 0.4);
-    border-left: 4px solid var(--lime);
+    border: 1px solid var(--accent-border);
+    border-left: 4px solid var(--accent);
   }
   .new-badge {
     display: inline-block;
-    background: var(--lime);
-    color: #090a09;
+    background: var(--accent);
+    color: var(--accent-contrast);
     font-size: 0.68rem;
     font-weight: 900;
     padding: 2px 8px;
@@ -316,13 +438,13 @@
     margin-bottom: 6px;
   }
   .update-item {
-    border-left: 3px solid var(--lime);
+    border-left: 3px solid var(--accent);
     padding-left: 10px;
     margin-bottom: 12px;
   }
   .update-item:last-child { margin-bottom: 0; }
-  .update-date { font-size: 0.72rem; font-weight: 800; color: var(--lime); }
-  .update-title { font-size: 0.9rem; font-weight: 800; color: #ffffff; margin: 2px 0; }
+  .update-date { font-size: 0.72rem; font-weight: 800; color: var(--accent); }
+  .update-title { font-size: 0.9rem; font-weight: 800; color: var(--text-strong); margin: 2px 0; }
   .update-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
   .tut-step {
     display: flex;
@@ -333,9 +455,9 @@
   }
   .tut-step:last-child { border-bottom: none; padding-bottom: 0; }
   .tut-num {
-    background: rgba(140, 230, 0, 0.15);
-    color: var(--lime);
-    border: 1px solid var(--lime);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent);
     font-weight: 900;
     font-size: 0.78rem;
     min-width: 24px;
@@ -346,7 +468,7 @@
     justify-content: center;
     margin-top: 2px;
   }
-  .tut-body h4 { font-size: 0.86rem; font-weight: 800; color: #ffffff; margin-bottom: 2px; }
+  .tut-body h4 { font-size: 0.86rem; font-weight: 800; color: var(--text-strong); margin-bottom: 2px; }
   .tut-body p { font-size: 0.79rem; color: var(--muted); line-height: 1.4; }
 
   /* ==================== AGENDA VISUAL (GRADE SEMANAL) ==================== */
@@ -354,44 +476,44 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #1c201e;
-    color: #ffffff;
+    background: var(--card-alt);
+    color: var(--text-strong);
     border: 1px solid var(--border);
     padding: 8px 10px;
     border-radius: 8px;
     margin-bottom: 10px;
   }
   .agenda-nav button {
-    background: #121413;
-    border: 1px solid var(--lime);
-    color: var(--lime);
+    background: var(--card);
+    border: 1px solid var(--accent);
+    color: var(--accent);
     font-weight: 800;
     padding: 6px 10px;
     border-radius: 6px;
     cursor: pointer;
     font-size: 0.82rem;
   }
-  .agenda-week-title { font-size: 0.85rem; font-weight: 800; text-align: center; color: #ffffff; }
-  .agenda-legend { display: flex; gap: 12px; font-size: 0.75rem; font-weight: 700; margin-bottom: 8px; justify-content: center; flex-wrap: wrap; color: #cbd5e1; }
+  .agenda-week-title { font-size: 0.85rem; font-weight: 800; text-align: center; color: var(--text-strong); }
+  .agenda-legend { display: flex; gap: 12px; font-size: 0.75rem; font-weight: 700; margin-bottom: 8px; justify-content: center; flex-wrap: wrap; color: var(--text-soft); }
   .leg-item { display: flex; align-items: center; gap: 5px; }
   .leg-box { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
 
-  .agenda-grid-wrap { overflow-x: hidden; border: 1px solid var(--border); border-radius: 8px; background: #111312; }
+  .agenda-grid-wrap { overflow-x: hidden; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-subtle); }
   .agenda-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
   .agenda-table th {
-    background: #1c201e;
-    color: #ffffff;
+    background: var(--card-alt);
+    color: var(--text-strong);
     text-align: center;
     padding: 4px 1px;
     font-size: 0.58rem;
-    border: 1px solid #2c312e;
+    border: 1px solid var(--border);
     position: sticky;
     top: 0;
     overflow: hidden;
   }
-  .agenda-table th.col-hora { width: 34px; background: rgba(140, 230, 0, 0.16); color: var(--lime); }
+  .agenda-table th.col-hora { width: 34px; background: var(--accent-soft); color: var(--accent); }
   .agenda-table td {
-    border: 1px solid #262b28;
+    border: 1px solid var(--row-border);
     padding: 1.5px;
     height: 34px;
     vertical-align: middle;
@@ -399,10 +521,10 @@
     overflow: hidden;
   }
   .agenda-table td.hora-cell {
-    background: #161917;
+    background: var(--card);
     font-weight: 800;
     font-size: 0.58rem;
-    color: #cbd5e1;
+    color: var(--text-soft);
     padding: 2px 1px;
   }
   .slot-btn {
@@ -425,52 +547,52 @@
     text-overflow: ellipsis;
   }
   .slot-livre {
-    background: rgba(140, 230, 0, 0.16);
-    color: var(--lime);
-    border: 1px solid rgba(140, 230, 0, 0.45);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
   }
-  .slot-livre:active { background: rgba(140, 230, 0, 0.3); }
+  .slot-livre:active { background: var(--accent-soft-hover); }
   .slot-ocupado {
-    background: rgba(239, 68, 68, 0.2);
-    color: #fca5a5;
-    border: 1px solid rgba(239, 68, 68, 0.45);
+    background: var(--red-bg);
+    color: var(--red-text);
+    border: 1px solid var(--red-border);
   }
   .slot-aprovado {
-    background: var(--lime);
-    color: #090a09;
-    border: 1.5px solid #ffffff;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    border: 1.5px solid var(--text-strong);
   }
   .slot-sub { font-size: 0.48rem; font-weight: 700; opacity: 0.9; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  /* Screenshot Mode (Tela do Print Dark + Neon) */
+  /* Screenshot Mode (Tela do Print Dinâmica por Tema) */
   body.print-mode header, body.print-mode .no-print { display: none !important; }
-  body.print-mode { background: #0a0a0a; padding: 0; }
+  body.print-mode { background: var(--bg); padding: 0; }
   body.print-mode .container { max-width: 440px; padding: 12px 12px 84px 12px; }
   body.print-mode input {
     border: none;
     padding: 2px 0;
     font-weight: 700;
     background: transparent;
-    color: #ffffff;
+    color: var(--text-strong);
   }
   body.print-mode #printCaptureArea {
-    background: #121413;
+    background: var(--surface-subtle);
     border-radius: 12px;
     padding: 12px;
-    border: 1.5px solid var(--lime);
+    border: 1.5px solid var(--accent);
   }
   body.print-mode .card {
     box-shadow: none;
-    border: 1px solid #2d322f;
+    border: 1px solid var(--border);
     margin-bottom: 10px;
   }
   body.print-mode .total-box { margin-bottom: 0; }
 
   .quote-preview-banner {
     display: none;
-    background: linear-gradient(135deg, #1a1f1c 0%, #101211 100%);
-    border: 1.5px solid var(--lime);
-    color: #ffffff;
+    background: var(--header-bg);
+    border: 1.5px solid var(--accent);
+    color: var(--text-strong);
     padding: 14px 16px;
     border-radius: 8px;
     justify-content: space-between;
@@ -487,11 +609,11 @@
     transform: translateX(-50%);
     gap: 8px;
     z-index: 999;
-    background: #181b19;
-    border: 1px solid var(--lime);
+    background: var(--card);
+    border: 1px solid var(--accent);
     padding: 8px 12px;
     border-radius: 30px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.65);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.45);
     white-space: nowrap;
   }
   body.print-mode .print-floating-bar { display: flex; }
@@ -505,15 +627,15 @@
   }
 
   .badge-status { padding: 2px 6px; border-radius: 4px; font-size: 0.72rem; font-weight: 800; }
-  .st-orc { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
-  .st-ok { background: var(--green-bg); color: var(--lime); border: 1px solid rgba(140, 230, 0, 0.4); }
+  .st-orc { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+  .st-ok { background: var(--green-bg); color: var(--green); border: 1px solid var(--accent-border); }
 </style>
 </head>
 <body>
 
 <div class="print-floating-bar">
   <button style="background:#25D366;color:#ffffff;" onclick="enviarOrcamentoWhatsApp()">Enviar no WhatsApp</button>
-  <button style="background:#232825;color:#ffffff;border:1px solid #3a403c;" onclick="togglePrintMode(false)">Voltar</button>
+  <button style="background:var(--card-alt);color:var(--text-strong);border:1px solid var(--input-border);" onclick="togglePrintMode(false)">Voltar</button>
 </div>
 
 <header>
@@ -545,7 +667,13 @@
         <span>(15) 99735-3390 - Marcel</span>
       </div>
     </div>
-    <span id="syncStatus" class="sync-badge sync-warn">Local</span>
+    <div class="top-actions">
+      <button type="button" class="theme-btn" id="themeToggleBtn" onclick="alternarTema()" title="Alternar Paleta de Cores">
+        <span class="theme-dot"></span>
+        <span id="themeNameLabel">Neon</span>
+      </button>
+      <span id="syncStatus" class="sync-badge sync-warn">Local</span>
+    </div>
   </div>
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('orcamento', this)">Orçamento</button>
@@ -565,8 +693,8 @@
     <div id="printCaptureArea">
       <div class="quote-preview-banner">
         <div>
-          <div style="font-size:1.18rem;font-weight:900;letter-spacing:0.4px;color:#8ce600;">DOUTOR LIMPEZA</div>
-          <div style="font-size:0.75rem;color:#ffffff;font-weight:700;margin-top:2px;display:flex;align-items:center;gap:5px;">
+          <div style="font-size:1.18rem;font-weight:900;letter-spacing:0.4px;color:var(--accent);">DOUTOR LIMPEZA</div>
+          <div style="font-size:0.75rem;color:var(--text-strong);font-weight:700;margin-top:2px;display:flex;align-items:center;gap:5px;">
             <svg style="width:15px;height:15px;flex-shrink:0;" viewBox="0 0 48 48">
               <path fill="#25D366" d="M24 4C12.95 4 4 12.95 4 24c0 3.53.92 6.84 2.53 9.72L4 44l10.55-2.48C17.34 43.09 20.57 44 24 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/>
               <path fill="#FFFFFF" d="M24 7.4c9.15 0 16.6 7.45 16.6 16.6 0 9.15-7.45 16.6-16.6 16.6-3.04 0-5.98-.83-8.54-2.4l-.61-.37-6.33 1.49 1.52-6.17-.4-.63C8.2 29.88 7.4 26.98 7.4 24 7.4 14.85 14.85 7.4 24 7.4m0-3.4C12.95 4 4 12.95 4 24c0 3.53.92 6.84 2.53 9.72L4 44l10.55-2.48C17.34 43.09 20.57 44 24 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/>
@@ -574,13 +702,13 @@
             </svg>
             <span>(15) 99735-3390 - Marcel</span>
           </div>
-          <div style="font-size:0.7rem;color:#cbd5e1;margin-top:2px;">Lavagem e Higienização de Estofados e Colchões</div>
+          <div style="font-size:0.7rem;color:var(--text-soft);margin-top:2px;">Lavagem e Higienização de Estofados e Colchões</div>
         </div>
         <div style="text-align:right;font-size:0.78rem;">
-          <div style="font-weight:800;color:#ffffff;">ORÇAMENTO</div>
-          <div id="printDate" style="color:#cbd5e1;">--/--/----</div>
-          <div id="printHora" style="font-weight:800;color:#8ce600;"></div>
-          <div style="font-size:0.66rem;color:#9ca3af;margin-top:2px;">Válido por 10 dias</div>
+          <div style="font-weight:800;color:var(--text-strong);">ORÇAMENTO</div>
+          <div id="printDate" style="color:var(--text-soft);">--/--/----</div>
+          <div id="printHora" style="font-weight:800;color:var(--accent);"></div>
+          <div style="font-size:0.66rem;color:var(--muted);margin-top:2px;">Válido por 10 dias</div>
         </div>
       </div>
 
@@ -658,7 +786,7 @@
             <input type="text" inputmode="decimal" class="money-input" id="itemVal" placeholder="0,00">
           </div>
         </div>
-        <button class="btn btn-outline" style="width:100%;margin-top:8px;border-color:var(--lime);color:var(--lime);" onclick="addItem()">+ Incluir Item Avulso</button>
+        <button class="btn btn-outline" style="width:100%;margin-top:8px;border-color:var(--accent);color:var(--accent);" onclick="addItem()">+ Incluir Item Avulso</button>
       </div>
 
       <div class="card" style="margin-bottom:0;">
@@ -690,12 +818,12 @@
           </div>
         </div>
 
-        <div id="obsPrintBox" style="display:none;margin-top:10px;padding:8px;background:#1a1e1c;border:1px solid #353b37;border-radius:6px;font-size:0.8rem;color:#e2e8f0;"></div>
+        <div id="obsPrintBox" style="display:none;margin-top:10px;padding:8px;background:var(--card-alt);border:1px solid var(--input-border);border-radius:6px;font-size:0.8rem;color:var(--text);"></div>
 
         <div class="total-box">
           <div>
             <div class="total-label">VALOR TOTAL DO ORÇAMENTO</div>
-            <div id="descontoInfo" style="font-size:0.75rem;color:var(--lime);font-weight:700;"></div>
+            <div id="descontoInfo" style="font-size:0.75rem;color:var(--accent);font-weight:700;"></div>
           </div>
           <div class="total-value" id="orcTotalDisplay">R$ 0,00</div>
         </div>
@@ -726,16 +854,16 @@
       </div>
 
       <div class="agenda-legend">
-        <div class="leg-item"><span class="leg-box" style="background:rgba(140,230,0,0.2);border:1px solid #8ce600;"></span> Livre (clique p/ ocupar)</div>
-        <div class="leg-item"><span class="leg-box" style="background:rgba(239,68,68,0.22);border:1px solid #f87171;"></span> ✕ Ocupado</div>
-        <div class="leg-item"><span class="leg-box" style="background:#8ce600;border:1px solid #ffffff;"></span> Aprovado</div>
+        <div class="leg-item"><span class="leg-box" style="background:var(--accent-soft);border:1px solid var(--accent);"></span> Livre (clique p/ ocupar)</div>
+        <div class="leg-item"><span class="leg-box" style="background:var(--red-bg);border:1px solid var(--red);"></span> ✕ Ocupado</div>
+        <div class="leg-item"><span class="leg-box" style="background:var(--accent);border:1px solid var(--text-strong);"></span> Aprovado</div>
       </div>
 
       <div class="agenda-grid-wrap">
         <table class="agenda-table" id="agendaGridTable"></table>
       </div>
       <div style="font-size:0.73rem;color:var(--muted);margin-top:6px;text-align:center;">
-        Toque em um horário <strong>Livre (verde)</strong> para marcar como <strong>✕ Ocupado</strong> ou toque no ocupado para liberar.
+        Toque em um horário <strong>Livre</strong> para marcar como <strong>✕ Ocupado</strong> ou toque no ocupado para liberar.
       </div>
     </div>
 
@@ -847,7 +975,7 @@
     </div>
   </div>
 
-  <!-- ==================== ABA CAIXA (EXTRATO, RECEBIMENTOS, FUTUROS & COMPRA DE MERCADORIAS) ==================== -->
+  <!-- ==================== ABA CAIXA ==================== -->
   <div id="view-financeiro" class="view">
     <div class="kpi-grid">
       <div class="kpi">
@@ -860,12 +988,12 @@
         <div class="kpi-val val-neg" id="kpiDespesa">R$ 0,00</div>
         <div class="kpi-sub">Despesas pagas</div>
       </div>
-      <div class="kpi" style="border-color:rgba(140,230,0,0.5);">
+      <div class="kpi" style="border-color:var(--accent-border);">
         <div class="kpi-title">Caixa (Em Mãos)</div>
         <div class="kpi-val val-profit" id="kpiLucro">R$ 0,00</div>
         <div class="kpi-sub">Dinheiro disponível</div>
       </div>
-      <div class="kpi" style="border-color:rgba(251,191,36,0.45);">
+      <div class="kpi" style="border-color:var(--amber-border);">
         <div class="kpi-title">Futuros (A Receber)</div>
         <div class="kpi-val val-future" id="kpiFuturos">R$ 0,00</div>
         <div class="kpi-sub">Aprovados não pagos</div>
@@ -873,7 +1001,7 @@
     </div>
 
     <!-- Futuros (Aprovados Aguardando Pagamento) -->
-    <div class="card" id="cardFuturos" style="border-color:rgba(251,191,36,0.45);">
+    <div class="card" id="cardFuturos" style="border-color:var(--amber-border);">
       <div class="card-title" style="color:var(--amber);">
         <span>Futuros — A Receber (<span id="futurosCount">0</span>)</span>
       </div>
@@ -1006,18 +1134,26 @@
   <div id="view-novidades" class="view">
     <div class="new-hero">
       <span class="new-badge">Novidades & Guia</span>
-      <div style="font-size:1.05rem;font-weight:900;color:#8ce600;">Atualizações do Sistema Doutor Limpeza</div>
-      <div style="font-size:0.78rem;color:#cbd5e1;margin-top:3px;">Confira as melhorias recentes do aplicativo e o tutorial rápido para aproveitar todas as ferramentas.</div>
+      <div style="font-size:1.05rem;font-weight:900;color:var(--accent);">Atualizações do Sistema Doutor Limpeza</div>
+      <div style="font-size:0.78rem;color:var(--text-soft);margin-top:3px;">Confira as melhorias recentes do aplicativo e o tutorial rápido para aproveitar todas as ferramentas.</div>
     </div>
 
     <div class="card">
       <div class="card-title"><span>O Que Há de Novo</span></div>
 
       <div class="update-item">
-        <div class="update-date">ATUALIZAÇÃO RECENTE</div>
-        <div class="update-title">Caixa Real vs. Futuros (A Receber) & Identidade Visual Neon</div>
+        <div class="update-date">NOVO RECURSO</div>
+        <div class="update-title">Seletor de Paleta de Cores (3 Temas)</div>
         <div class="update-desc">
-          O <strong>Caixa (Em Mãos)</strong> agora soma apenas valores efetivamente pagos. Serviços aprovados que ainda serão pagos no dia do atendimento ficam separados em <strong>Futuros (A Receber)</strong> até você confirmar o recebimento.
+          Use o botão de paleta no topo para alternar entre <strong>Doutor Limpeza (Preto & Verde Neon)</strong>, <strong>Azul Higienização (Claro)</strong> e <strong>Azul Noturno</strong>. A imagem enviada no WhatsApp acompanha o tema escolhido!
+        </div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">FINANCEIRO INTELIGENTE</div>
+        <div class="update-title">Caixa Real vs. Futuros (A Receber)</div>
+        <div class="update-desc">
+          O <strong>Caixa (Em Mãos)</strong> soma apenas valores efetivamente pagos. Serviços aprovados que ainda serão pagos no dia do atendimento ficam separados em <strong>Futuros (A Receber)</strong> até você confirmar o recebimento.
         </div>
       </div>
 
@@ -1026,14 +1162,6 @@
         <div class="update-title">Inclusão Direta de Serviços e Edição por Item</div>
         <div class="update-desc">
           Ao selecionar um serviço cadastrado na aba <strong>Orçamento</strong>, ele é incluído automaticamente na lista sem precisar clicar em outro botão. Você também pode editar (✎) qualquer item da tabela na hora.
-        </div>
-      </div>
-
-      <div class="update-item">
-        <div class="update-date">ALERTAS INTELIGENTES</div>
-        <div class="update-title">Sino de Lembretes Antecipados (24h, 2h e 30min antes)</div>
-        <div class="update-desc">
-          O ícone de sino no topo avisa automaticamente quando você tem serviços aprovados chegando, mostrando cliente, horário e endereço.
         </div>
       </div>
     </div>
@@ -1061,7 +1189,7 @@
         <div class="tut-num">3</div>
         <div class="tut-body">
           <h4>Gerenciar Horários Livres e Enviar Direto no WhatsApp</h4>
-          <p>Na aba <strong>Agenda</strong>, toque em qualquer horário verde para bloquear como <em>Ocupado</em>. Use o botão <strong>Print Agenda Livre (WhatsApp)</strong> para enviar sua grade da semana direto no WhatsApp.</p>
+          <p>Na aba <strong>Agenda</strong>, toque em qualquer horário livre para bloquear como <em>Ocupado</em>. Use o botão <strong>Print Agenda Livre (WhatsApp)</strong> para enviar sua grade da semana direto no WhatsApp.</p>
         </div>
       </div>
 
@@ -1078,6 +1206,92 @@
 </div>
 
 <script>
+  // ==================== SELETOR DE TEMAS / PALETAS DE CORES ====================
+  const TEMAS_DISPONIVEIS = [
+    {
+      id: 'neon',
+      nome: 'Neon',
+      canvas: {
+        bg: '#0c0d0c',
+        headerBg: '#161917',
+        cardBg: '#161817',
+        rowAlt: '#151816',
+        tableHeader: '#1c201e',
+        border: '#2d322f',
+        accent: '#8ce600',
+        accentSoft: 'rgba(140, 230, 0, 0.16)',
+        textStrong: '#ffffff',
+        textSoft: '#cbd5e1',
+        muted: '#9ca3af',
+        occupiedBg: 'rgba(239, 68, 68, 0.22)',
+        occupiedText: '#fca5a5'
+      }
+    },
+    {
+      id: 'clean',
+      nome: 'Claro',
+      canvas: {
+        bg: '#f1f5f9',
+        headerBg: '#ffffff',
+        cardBg: '#ffffff',
+        rowAlt: '#f8fafc',
+        tableHeader: '#e2e8f0',
+        border: '#cbd5e1',
+        accent: '#0284c7',
+        accentSoft: 'rgba(2, 132, 199, 0.14)',
+        textStrong: '#0f172a',
+        textSoft: '#334155',
+        muted: '#64748b',
+        occupiedBg: 'rgba(220, 38, 38, 0.14)',
+        occupiedText: '#b91c1c'
+      }
+    },
+    {
+      id: 'ocean',
+      nome: 'Oceano',
+      canvas: {
+        bg: '#0b1120',
+        headerBg: '#131c31',
+        cardBg: '#131c31',
+        rowAlt: '#162038',
+        tableHeader: '#1e293b',
+        border: '#26334d',
+        accent: '#38bdf8',
+        accentSoft: 'rgba(56, 189, 248, 0.16)',
+        textStrong: '#ffffff',
+        textSoft: '#cbd5e1',
+        muted: '#94a3b8',
+        occupiedBg: 'rgba(248, 113, 113, 0.22)',
+        occupiedText: '#fca5a5'
+      }
+    }
+  ];
+
+  let temaAtualIdx = 0;
+
+  function aplicarTema(idx) {
+    temaAtualIdx = ((idx % TEMAS_DISPONIVEIS.length) + TEMAS_DISPONIVEIS.length) % TEMAS_DISPONIVEIS.length;
+    const tema = TEMAS_DISPONIVEIS[temaAtualIdx];
+    document.documentElement.setAttribute('data-theme', tema.id);
+    const labelEl = document.getElementById('themeNameLabel');
+    if (labelEl) labelEl.textContent = tema.nome;
+    localStorage.setItem('drlimpeza_theme', tema.id);
+  }
+
+  function alternarTema() {
+    aplicarTema(temaAtualIdx + 1);
+  }
+
+  function getTemaCanvas() {
+    return TEMAS_DISPONIVEIS[temaAtualIdx].canvas;
+  }
+
+  (function initTemaSalvo() {
+    const salvo = localStorage.getItem('drlimpeza_theme');
+    const foundIdx = TEMAS_DISPONIVEIS.findIndex(t => t.id === salvo);
+    aplicarTema(foundIdx >= 0 ? foundIdx : 0);
+  })();
+
   // ==================== CONFIGURAÇÃO FIXA DO FIREBASE ====================
   const FIREBASE_DB_URL = "https://controle-contas-6fa7e-default-rtdb.firebaseio.com";
   const FIREBASE_NODE = "dr_limpeza";
@@ -1151,13 +1365,13 @@
     listEl.innerHTML = lista.map((n, idx) => {
       const isLembrete = n.tipo === 'lembrete';
       const titulo = isLembrete ? `⏰ ${n.titulo || 'Serviço Próximo'}` : '✓ Orçamento Aprovado';
-      const corTitulo = isLembrete ? '#fbbf24' : '#8ce600';
-      const endInfo = isLembrete && n.end ? `<div style="font-size:0.68rem;color:#9ca3af;margin-top:1px;">📍 ${n.end}</div>` : '';
+      const corTitulo = isLembrete ? 'var(--amber)' : 'var(--accent)';
+      const endInfo = isLembrete && n.end ? `<div style="font-size:0.68rem;color:var(--muted);margin-top:1px;">📍 ${n.end}</div>` : '';
       return `
         <div class="notif-item" onclick="abrirNotificacao(${idx})">
           <div style="font-weight:800;color:${corTitulo};">${titulo}</div>
-          <div style="font-weight:700;margin-top:2px;color:#ffffff;">${n.nome} • ${fmtMoeda(n.total)}</div>
-          <div style="font-size:0.7rem;color:#9ca3af;margin-top:1px;">Serviço: ${fmtDataBR(n.data)} às ${n.hora || '09:00'}</div>
+          <div style="font-weight:700;margin-top:2px;color:var(--text-strong);">${n.nome} • ${fmtMoeda(n.total)}</div>
+          <div style="font-size:0.7rem;color:var(--muted);margin-top:1px;">Serviço: ${fmtDataBR(n.data)} às ${n.hora || '09:00'}</div>
           ${endInfo}
         </div>
       `;
@@ -1390,7 +1604,7 @@
     dias.forEach(d => {
       const diaNome = DIAS_SEMANA_CURTO[d.getDay()];
       const diaNum = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
-      html += `<th>${diaNome}<br><span style="font-weight:700;color:#8ce600;">${diaNum}</span></th>`;
+      html += `<th>${diaNome}<br><span style="font-weight:700;color:var(--accent);">${diaNum}</span></th>`;
     });
     html += `</tr></thead><tbody>`;
 
@@ -1438,7 +1652,7 @@
     } else {
       tbody.innerHTML = listaAprovados.map(o => `
         <tr onclick="carregarOrcamento('${o.id}')" style="cursor:pointer;">
-          <td style="white-space:nowrap;"><strong>${fmtDataBR(o.data)}</strong><br><span style="font-size:0.75rem;color:var(--lime);font-weight:800;">${o.hora || '09:00'}</span></td>
+          <td style="white-space:nowrap;"><strong>${fmtDataBR(o.data)}</strong><br><span style="font-size:0.75rem;color:var(--accent);font-weight:800;">${o.hora || '09:00'}</span></td>
           <td><strong>${o.nome}</strong><br><span style="font-size:0.75rem;color:var(--muted);">${(o.itens || []).map(i => i.desc).join(', ')}</span></td>
           <td class="num">${fmtMoeda(o.total)}</td>
         </tr>
@@ -1451,6 +1665,7 @@
     const dias = getDiasSemanaAtual();
     const aprovadosMap = getAprovadosMap();
     const bloqueios = dbData.bloqueiosAgenda || {};
+    const tc = getTemaCanvas();
 
     const scale = 2;
     const width = 680;
@@ -1468,46 +1683,46 @@
     const ctx = canvas.getContext('2d');
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = '#0c0d0c';
+    ctx.fillStyle = tc.bg;
     ctx.fillRect(0, 0, width, height);
 
     roundRect(ctx, pad, pad, innerW, headerH, 12);
-    ctx.fillStyle = '#161917';
+    ctx.fillStyle = tc.headerBg;
     ctx.fill();
-    ctx.strokeStyle = '#8ce600';
+    ctx.strokeStyle = tc.accent;
     ctx.lineWidth = 2;
     ctx.stroke();
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#8ce600';
+    ctx.fillStyle = tc.accent;
     ctx.font = '900 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.fillText('DOUTOR LIMPEZA', pad + 16, pad + 32);
 
-    drawWhatsAppHeaderLine(ctx, pad + 16, pad + 52, '#ffffff');
+    drawWhatsAppHeaderLine(ctx, pad + 16, pad + 52, tc.textStrong);
 
-    ctx.fillStyle = '#cbd5e1';
+    ctx.fillStyle = tc.textSoft;
     ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.fillText('Escolha um horário livre e nos avise para reservar!', pad + 16, pad + 72);
 
     const iniStr = fmtDataBR(toISODate(dias[0]));
     const fimStr = fmtDataBR(toISODate(dias[dias.length - 1]));
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#8ce600';
+    ctx.fillStyle = tc.accent;
     ctx.font = '800 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.fillText('DISPONIBILIDADE', width - pad - 16, pad + 34);
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = tc.textStrong;
     ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.fillText(`${iniStr} a ${fimStr}`, width - pad - 16, pad + 54);
 
     const horaColW = 64;
     const dayColW = (innerW - horaColW) / dias.length;
 
-    ctx.fillStyle = '#1c201e';
+    ctx.fillStyle = tc.tableHeader;
     ctx.fillRect(pad, tableTop, innerW, tableHeaderH);
-    ctx.strokeStyle = '#2d322f';
+    ctx.strokeStyle = tc.border;
     ctx.strokeRect(pad, tableTop, innerW, tableHeaderH);
 
-    ctx.fillStyle = '#8ce600';
+    ctx.fillStyle = tc.accent;
     ctx.font = '800 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('HORA', pad + horaColW / 2, tableTop + 25);
@@ -1516,10 +1731,10 @@
       const cx = pad + horaColW + idx * dayColW + dayColW / 2;
       const diaNome = DIAS_SEMANA_CURTO[d.getDay()].toUpperCase();
       const diaNum = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = tc.textStrong;
       ctx.font = '800 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText(diaNome, cx, tableTop + 17);
-      ctx.fillStyle = '#8ce600';
+      ctx.fillStyle = tc.accent;
       ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText(diaNum, cx, tableTop + 33);
     });
@@ -1527,11 +1742,11 @@
     HORARIOS_AGENDA.forEach((hora, rIdx) => {
       const y = tableTop + tableHeaderH + rIdx * rowH;
 
-      ctx.fillStyle = '#161917';
+      ctx.fillStyle = tc.headerBg;
       ctx.fillRect(pad, y, horaColW, rowH);
-      ctx.strokeStyle = '#2d322f';
+      ctx.strokeStyle = tc.border;
       ctx.strokeRect(pad, y, horaColW, rowH);
-      ctx.fillStyle = '#e2e8f0';
+      ctx.fillStyle = tc.textSoft;
       ctx.font = '800 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(hora, pad + horaColW / 2, y + 23);
@@ -1542,23 +1757,23 @@
         const key = `${iso}_${hora}`;
         const isOcupado = Boolean(aprovadosMap[key] || bloqueios[key]);
 
-        ctx.fillStyle = '#111312';
+        ctx.fillStyle = tc.cardBg;
         ctx.fillRect(x, y, dayColW, rowH);
-        ctx.strokeStyle = '#262b28';
+        ctx.strokeStyle = tc.border;
         ctx.strokeRect(x, y, dayColW, rowH);
 
         const m = 4;
         roundRect(ctx, x + m, y + m, dayColW - m * 2, rowH - m * 2, 6);
         if (isOcupado) {
-          ctx.fillStyle = 'rgba(239, 68, 68, 0.22)';
+          ctx.fillStyle = tc.occupiedBg;
           ctx.fill();
-          ctx.fillStyle = '#fca5a5';
+          ctx.fillStyle = tc.occupiedText;
           ctx.font = '800 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
           ctx.fillText('OCUPADO', x + dayColW / 2, y + 23);
         } else {
-          ctx.fillStyle = 'rgba(140, 230, 0, 0.18)';
+          ctx.fillStyle = tc.accentSoft;
           ctx.fill();
-          ctx.fillStyle = '#8ce600';
+          ctx.fillStyle = tc.accent;
           ctx.font = '800 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
           ctx.fillText('LIVRE', x + dayColW / 2, y + 23);
         }
@@ -1567,9 +1782,9 @@
 
     const footY = tableTop + tableHeaderH + HORARIOS_AGENDA.length * rowH + 22;
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#9ca3af';
+    ctx.fillStyle = tc.muted;
     ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('Horários em VERDE estão disponíveis para agendamento.', width / 2, footY);
+    ctx.fillText('Horários marcados como LIVRE estão disponíveis para agendamento.', width / 2, footY);
 
     canvas.toBlob(async (blob) => {
       const fileName = `Agenda_DoutorLimpeza_${iniStr.replace(/\//g, '-')}.png`;
@@ -1710,10 +1925,10 @@
         <tr>
           <td>
             <strong>${c.nome}</strong>
-            ${c.tel ? `<br><span style="font-size:0.74rem;color:var(--lime);font-weight:700;">${c.tel}</span>` : ''}
+            ${c.tel ? `<br><span style="font-size:0.74rem;color:var(--accent);font-weight:700;">${c.tel}</span>` : ''}
             ${c.obs ? `<br><span style="font-size:0.7rem;color:var(--muted);">${c.obs}</span>` : ''}
           </td>
-          <td style="font-size:0.78rem;color:#cbd5e1;">${c.end || '<span style="color:#64748b;">Sem endereço</span>'}</td>
+          <td style="font-size:0.78rem;color:var(--text-soft);">${c.end || '<span style="color:var(--muted);">Sem endereço</span>'}</td>
           <td style="text-align:center;font-weight:800;">${qtdServicos}</td>
           <td style="text-align:right;white-space:nowrap;">
             <button class="btn btn-sm btn-accent" onclick="usarClienteNoOrcamento('${c.id}')" title="Fazer Orçamento">Orçar</button>
@@ -1853,7 +2068,6 @@
     document.getElementById('cadProdNome').focus();
   }
 
-  // Carrega diretamente na lista do orçamento sem precisar de botão de confirmar
   function selecionarProdutoCatalogo() {
     const sel = document.getElementById('selectProdutoCatalogo');
     const idx = sel.value;
@@ -1936,13 +2150,12 @@
     if (enable) window.scrollTo(0, 0);
   }
 
-  // ==================== GERAR IMAGEM DO ORÇAMENTO (LOGO OFICIAL WHATSAPP + PALETA NEON) ====================
-  function drawWhatsAppHeaderLine(ctx, x, y, textColor = '#ffffff') {
+  // ==================== GERAR IMAGEM DO ORÇAMENTO (ACOMPANHA O TEMA ESCOLHIDO) ====================
+  function drawWhatsAppHeaderLine(ctx, x, y, textColor) {
     const s = 17;
     const ox = x;
     const oy = y - 13;
 
-    // Balão verde oficial do WhatsApp (#25D366)
     ctx.save();
     ctx.beginPath();
     ctx.arc(ox + s / 2, oy + s / 2, s / 2, 0.72 * Math.PI, 2.38 * Math.PI);
@@ -1954,7 +2167,6 @@
     ctx.lineWidth = 1.4;
     ctx.stroke();
 
-    // Monofone branco interno
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
     ctx.moveTo(ox + 6.2, oy + 5.2);
@@ -1993,6 +2205,7 @@
     const hora = document.getElementById('orcHora').value;
     const obs = document.getElementById('orcObs').value.trim();
     const { sub, desc, total } = calcTotalOrcamento();
+    const tc = getTemaCanvas();
 
     const scale = 2;
     const width = 540;
@@ -2010,78 +2223,78 @@
     const ctx = canvas.getContext('2d');
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = '#0c0d0c';
+    ctx.fillStyle = tc.bg;
     ctx.fillRect(0, 0, width, height);
 
     roundRect(ctx, pad, pad, innerW, 96, 12);
-    ctx.fillStyle = '#161917';
+    ctx.fillStyle = tc.headerBg;
     ctx.fill();
-    ctx.strokeStyle = '#8ce600';
+    ctx.strokeStyle = tc.accent;
     ctx.lineWidth = 2;
     ctx.stroke();
 
     ctx.font = '900 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#8ce600';
+    ctx.fillStyle = tc.accent;
     ctx.fillText('DOUTOR LIMPEZA', pad + 18, pad + 35);
 
-    drawWhatsAppHeaderLine(ctx, pad + 18, pad + 56, '#ffffff');
+    drawWhatsAppHeaderLine(ctx, pad + 18, pad + 56, tc.textStrong);
 
-    ctx.fillStyle = '#cbd5e1';
+    ctx.fillStyle = tc.textSoft;
     ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.fillText('Lavagem e Higienização de Estofados e Colchões', pad + 18, pad + 75);
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = tc.textStrong;
     ctx.font = '800 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.fillText('ORÇAMENTO', width - pad - 18, pad + 32);
 
     ctx.font = '800 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillStyle = '#8ce600';
+    ctx.fillStyle = tc.accent;
     ctx.fillText(`${data} às ${hora}`, width - pad - 18, pad + 52);
 
-    ctx.fillStyle = '#9ca3af';
+    ctx.fillStyle = tc.muted;
     ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.fillText('Orçamento válido por 10 dias', width - pad - 18, pad + 72);
 
     let y = pad + 112;
     const clientBoxH = end ? 88 : 64;
     roundRect(ctx, pad, y, innerW, clientBoxH, 10);
-    ctx.fillStyle = '#161817';
+    ctx.fillStyle = tc.cardBg;
     ctx.fill();
-    ctx.strokeStyle = '#2d322f';
+    ctx.strokeStyle = tc.border;
     ctx.lineWidth = 1;
     ctx.stroke();
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#8ce600';
+    ctx.fillStyle = tc.accent;
     ctx.font = '800 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.fillText('DADOS DO CLIENTE', pad + 14, y + 20);
 
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = tc.textStrong;
     ctx.font = '700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.fillText(`Cliente: ${nome}`, pad + 14, y + 42);
 
     if (tel) {
       ctx.textAlign = 'right';
-      ctx.fillStyle = '#cbd5e1';
+      ctx.fillStyle = tc.textSoft;
       ctx.font = '600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText(tel, width - pad - 14, y + 42);
       ctx.textAlign = 'left';
     }
 
     if (end) {
-      ctx.fillStyle = '#cbd5e1';
+      ctx.fillStyle = tc.textSoft;
       ctx.font = '500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText(`Endereço: ${end}`, pad + 14, y + 66);
     }
 
     y += clientBoxH + 16;
     roundRect(ctx, pad, y, innerW, 34, 6);
-    ctx.fillStyle = '#1c201e';
+    ctx.fillStyle = tc.tableHeader;
     ctx.fill();
 
-    ctx.fillStyle = '#8ce600';
+    ctx.fillStyle = tc.accent;
     ctx.font = '800 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText('SERVIÇO / ITEM', pad + 12, y + 21);
@@ -2093,29 +2306,29 @@
     y += 38;
     itensOrcamento.forEach((item, index) => {
       if (index % 2 === 1) {
-        ctx.fillStyle = '#151816';
+        ctx.fillStyle = tc.rowAlt;
         ctx.fillRect(pad, y, innerW, 44);
       }
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = tc.textStrong;
       ctx.font = '700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText(item.desc, pad + 12, y + 19);
 
-      ctx.fillStyle = '#9ca3af';
+      ctx.fillStyle = tc.muted;
       ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText(`${fmtMoeda(item.val)} un.`, pad + 12, y + 35);
 
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = tc.textStrong;
       ctx.font = '700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText(String(item.qtd), width - pad - 125, y + 26);
 
       ctx.textAlign = 'right';
-      ctx.fillStyle = '#8ce600';
+      ctx.fillStyle = tc.accent;
       ctx.font = '800 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText(fmtMoeda(item.qtd * item.val), width - pad - 12, y + 26);
 
-      ctx.strokeStyle = '#262b28';
+      ctx.strokeStyle = tc.border;
       ctx.beginPath();
       ctx.moveTo(pad, y + 44);
       ctx.lineTo(width - pad, y + 44);
@@ -2127,10 +2340,10 @@
     if (desc > 0) {
       y += 14;
       ctx.textAlign = 'right';
-      ctx.fillStyle = '#9ca3af';
+      ctx.fillStyle = tc.muted;
       ctx.font = '600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText(`Subtotal: ${fmtMoeda(sub)}`, width - pad - 12, y + 12);
-      ctx.fillStyle = '#8ce600';
+      ctx.fillStyle = tc.accent;
       ctx.font = '700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText(`Desconto: -${fmtMoeda(desc)}`, width - pad - 12, y + 30);
       y += 34;
@@ -2139,10 +2352,10 @@
     if (obs) {
       y += 14;
       roundRect(ctx, pad, y, innerW, 34, 6);
-      ctx.fillStyle = '#181b19';
+      ctx.fillStyle = tc.tableHeader;
       ctx.fill();
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#e2e8f0';
+      ctx.fillStyle = tc.textSoft;
       ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText(`Obs: ${obs}`, pad + 12, y + 21);
       y += 38;
@@ -2150,19 +2363,19 @@
 
     y += 16;
     roundRect(ctx, pad, y, innerW, 56, 10);
-    ctx.fillStyle = 'rgba(140, 230, 0, 0.14)';
+    ctx.fillStyle = tc.accentSoft;
     ctx.fill();
-    ctx.strokeStyle = '#8ce600';
+    ctx.strokeStyle = tc.accent;
     ctx.lineWidth = 2;
     ctx.stroke();
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#8ce600';
+    ctx.fillStyle = tc.accent;
     ctx.font = '800 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.fillText('VALOR TOTAL DO ORÇAMENTO', pad + 16, y + 33);
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = tc.textStrong;
     ctx.font = '900 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.fillText(fmtMoeda(total), width - pad - 16, y + 36);
 
@@ -2289,7 +2502,6 @@
     renderItens();
   }
 
-  // Pergunta se já foi pago (entra no Caixa) ou se será pago depois (entra em Futuros)
   function perguntarStatusPagamentoAprovacao(formaAtual) {
     const formas = getFormasPagamento();
     const listaNumerada = formas.map((f, i) => `${i + 1} - ${f}`).join('\n');
@@ -2393,7 +2605,6 @@
         valor: total
       };
     } else {
-      // Se não foi pago ainda, garante que não entre no Caixa em mãos (fica em Futuros)
       delete dbData.lancamentos[finId];
     }
 
@@ -2483,7 +2694,6 @@
   function isOrcamentoPago(o) {
     if (!o || o.status !== 'concluido') return false;
     if (typeof o.pago === 'boolean') return o.pago;
-    // Retrocompatibilidade: se já existia lançamento financeiro vinculado ou forma de pagamento definida
     if (dbData.lancamentos && dbData.lancamentos['fin_' + o.id]) return true;
     return Boolean(o.formaPagamento);
   }
@@ -2616,7 +2826,6 @@
   function renderFinanceiro() {
     renderFormasPagamento();
 
-    // 1. Futuros (Orçamentos aprovados ainda não pagos)
     const futurosLista = Object.values(dbData.orcamentos || {})
       .filter(o => o.status === 'concluido' && !isOrcamentoPago(o))
       .sort((a, b) => (a.data || '').localeCompare(b.data || ''));
@@ -2641,7 +2850,6 @@
       `).join('');
     }
 
-    // 2. Extrato do Caixa (Somente lançamentos efetivamente pagos)
     const dataIni = document.getElementById('filtroDataIni').value;
     const dataFim = document.getElementById('filtroDataFim').value;
     const tipoFiltro = document.getElementById('filtroTipoCaixa').value;
@@ -2685,7 +2893,7 @@
     if (entradasPorForma.length > 0) {
       resumoBox.innerHTML = entradasPorForma.map(([forma, totalForma]) => `
         <div class="resumo-pag-pill">
-          <span style="color:var(--muted);">${forma}:</span> <strong style="color:var(--lime);">${fmtMoeda(totalForma)}</strong>
+          <span style="color:var(--muted);">${forma}:</span> <strong style="color:var(--accent);">${fmtMoeda(totalForma)}</strong>
         </div>
       `).join('');
     } else {
@@ -2734,7 +2942,7 @@
       if (o.status === 'concluido') {
         pagChip = pago
           ? `<br><span class="pay-chip">Pago: ${o.formaPagamento || 'Confirmado'}</span>`
-          : `<br><span class="pay-chip" style="color:var(--amber);border-color:rgba(251,191,36,0.4);">Futuros (A Receber)</span>`;
+          : `<br><span class="pay-chip" style="color:var(--amber);border-color:var(--amber-border);">Futuros (A Receber)</span>`;
       }
       return `
       <tr>
