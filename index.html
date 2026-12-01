@@ -5,32 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Doutor Limpeza - Orçamentos, Agenda & Financeiro</title>
 <style>
-  /* ==================== TEMA 1: DOUTOR LIMPEZA (ANEXO - PRETO + VERDE NEON) ==================== */
+  /* ==================== TEMA 1: DOUTOR LIMPEZA (PRETO, CINZA & VERDE NEON) ==================== */
   :root, [data-theme="neon"] {
     --primary: #141615;
     --primary-dark: #0a0a0a;
     --accent: #8ce600;
     --accent-contrast: #090a09;
-    --accent-glow: rgba(140, 230, 0, 0.25);
+    --accent-glow: rgba(140, 230, 0, 0.28);
     --accent-soft: rgba(140, 230, 0, 0.14);
     --accent-soft-hover: rgba(140, 230, 0, 0.28);
     --accent-border: rgba(140, 230, 0, 0.45);
     --lime: #8ce600;
     --lime-dark: #6bb300;
     --bg: #0c0d0c;
-    --header-bg: linear-gradient(180deg, #161917 0%, #0e100f 100%);
+    --header-bg: linear-gradient(180deg, #181a19 0%, #0e100f 100%);
     --card: #161817;
-    --card-alt: #1e211f;
+    --card-alt: #222523;
     --surface-subtle: #111312;
-    --surface-row-alt: #151816;
+    --surface-row-alt: #171a18;
     --input-bg: #101211;
-    --input-border: #353b37;
-    --text: #f8fafc;
+    --input-border: #3a3f3c;
+    --text: #f1f5f9;
     --text-strong: #ffffff;
     --text-soft: #cbd5e1;
     --muted: #9ca3af;
-    --border: #2d322f;
-    --row-border: #232825;
+    --border: #2e3330;
+    --row-border: #242926;
     --green: #8ce600;
     --green-bg: rgba(140, 230, 0, 0.14);
     --red: #f87171;
@@ -134,7 +134,7 @@
     top: 0;
     z-index: 100;
     border-bottom: 2px solid var(--accent);
-    box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.32);
   }
   .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
   .brand-wrap { display: flex; flex-direction: column; }
@@ -278,7 +278,7 @@
     padding: 14px;
     margin-bottom: 12px;
     border: 1px solid var(--border);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.22);
   }
   .card-title { font-size: 0.9rem; font-weight: 800; color: var(--accent); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--border); padding-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 
@@ -315,7 +315,18 @@
   .btn-primary:active { opacity: 0.85; }
   .btn-accent { background: var(--accent); color: var(--accent-contrast); font-weight: 900; }
   .btn-accent:active { opacity: 0.88; }
-  .btn-whatsapp { background: #25D366; color: #ffffff; font-weight: 900; width: 100%; font-size: 0.92rem; padding: 12px; }
+  .btn-whatsapp {
+    background: linear-gradient(135deg, #1b221e 0%, #111513 100%);
+    color: #ffffff;
+    border: 1.5px solid #8ce600;
+    box-shadow: 0 4px 14px rgba(140, 230, 0, 0.22);
+    font-weight: 900;
+    width: 100%;
+    font-size: 0.92rem;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+  .btn-whatsapp:active { transform: scale(0.99); }
   .btn-outline { background: var(--card-alt); border: 1px solid var(--input-border); color: var(--text); }
   .btn-sm { padding: 5px 8px; font-size: 0.76rem; }
   .btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
@@ -586,39 +597,71 @@
   }
   .slot-sub { font-size: 0.48rem; font-weight: 700; opacity: 0.9; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  /* Screenshot Mode (Tela do Print Dinâmica por Tema) */
+  /* Screenshot Mode (Tela do Print com Marca d'Água Papel-Moeda Verde, Preto e Cinza) */
   body.print-mode header, body.print-mode .no-print { display: none !important; }
-  body.print-mode { background: var(--bg); padding: 0; }
-  body.print-mode .container { max-width: 440px; padding: 12px 12px 84px 12px; }
+  body.print-mode { background: #0a0b0a; padding: 0; }
+  body.print-mode .container { max-width: 450px; padding: 12px 12px 92px 12px; }
   body.print-mode input {
     border: none;
     padding: 2px 0;
     font-weight: 700;
     background: transparent;
-    color: var(--text-strong);
+    color: #ffffff;
   }
   body.print-mode #printCaptureArea {
-    background: var(--surface-subtle);
-    border-radius: 12px;
-    padding: 12px;
-    border: 1.5px solid var(--accent);
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 48%, rgba(140, 230, 0, 0.08) 0%, rgba(28, 32, 30, 0.65) 55%, #0c0d0c 100%),
+      repeating-linear-gradient(45deg, rgba(140, 230, 0, 0.03) 0px, rgba(140, 230, 0, 0.03) 1px, transparent 1px, transparent 8px),
+      repeating-linear-gradient(-45deg, rgba(156, 163, 175, 0.035) 0px, rgba(156, 163, 175, 0.035) 1px, transparent 1px, transparent 8px),
+      #0e100f;
+    border-radius: 14px;
+    padding: 14px;
+    border: 2px solid #8ce600;
+    box-shadow: inset 0 0 0 4px #181b19, inset 0 0 0 5px rgba(140, 230, 0, 0.35), 0 10px 30px rgba(0, 0, 0, 0.7);
   }
   body.print-mode .card {
+    position: relative;
+    z-index: 2;
+    background: rgba(20, 23, 21, 0.86);
+    backdrop-filter: blur(2px);
     box-shadow: none;
-    border: 1px solid var(--border);
+    border: 1px solid #323834;
     margin-bottom: 10px;
   }
-  body.print-mode .total-box { margin-bottom: 0; }
+  body.print-mode .table-wrap {
+    background: rgba(15, 17, 16, 0.82);
+    border-color: #323834;
+  }
+  body.print-mode .total-box {
+    margin-bottom: 0;
+    background: rgba(140, 230, 0, 0.14);
+    border-color: #8ce600;
+  }
+
+  .banknote-watermark-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.42;
+  }
+  body.print-mode .banknote-watermark-overlay { display: block; }
 
   .quote-preview-banner {
     display: none;
-    background: var(--header-bg);
-    border: 1.5px solid var(--accent);
-    color: var(--text-strong);
-    padding: 14px 16px;
-    border-radius: 8px;
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(135deg, #171a18 0%, #0f1110 100%);
+    border: 1.5px solid #8ce600;
+    color: #ffffff;
+    padding: 12px 14px;
+    border-radius: 10px;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     margin-bottom: 10px;
   }
   body.print-mode .quote-preview-banner { display: flex; }
@@ -626,26 +669,38 @@
   .print-floating-bar {
     display: none;
     position: fixed;
-    bottom: 14px;
+    bottom: 12px;
     left: 50%;
     transform: translateX(-50%);
     gap: 8px;
     z-index: 999;
-    background: var(--card);
-    border: 1px solid var(--accent);
-    padding: 8px 12px;
-    border-radius: 30px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+    background: #141715;
+    border: 1.5px solid #8ce600;
+    padding: 7px 12px;
+    border-radius: 36px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.65);
     white-space: nowrap;
+    align-items: center;
   }
   body.print-mode .print-floating-bar { display: flex; }
   .print-floating-bar button {
     border: none;
-    border-radius: 20px;
-    padding: 9px 14px;
+    border-radius: 24px;
+    padding: 7px 14px;
     font-weight: 800;
     font-size: 0.82rem;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Emblema Circular Recortado Doutor Limpeza */
+  .dl-round-logo {
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: inline-block;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
   }
 
   .badge-status { padding: 2px 6px; border-radius: 4px; font-size: 0.72rem; font-weight: 800; }
@@ -656,8 +711,28 @@
 <body>
 
 <div class="print-floating-bar">
-  <button style="background:#25D366;color:#ffffff;" onclick="enviarOrcamentoWhatsApp()">Enviar no WhatsApp</button>
-  <button style="background:var(--card-alt);color:var(--text-strong);border:1px solid var(--input-border);" onclick="togglePrintMode(false)">Voltar</button>
+  <button style="background:linear-gradient(135deg,#1d2420 0%,#121614 100%);color:#ffffff;border:1.5px solid #8ce600;" onclick="enviarOrcamentoWhatsApp()">
+    <!-- Logo Circular Recortado (Sem Fundo Quadrado) -->
+    <svg class="dl-round-logo" width="32" height="32" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="dlGradFloat" cx="50%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#262b28"/>
+          <stop offset="100%" stop-color="#0b0d0c"/>
+        </radialGradient>
+      </defs>
+      <circle cx="60" cy="60" r="56" fill="url(#dlGradFloat)" stroke="#8ce600" stroke-width="5"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#9ca3af" stroke-width="0.9" stroke-opacity="0.45"/>
+      <!-- D estilizado verde e branco -->
+      <path d="M23 30 H40 C48 30 53 34 54 41 C45 39 36 41 29 46 V37 H38 C42 37 44 38 44 40 H23 Z" fill="#8ce600"/>
+      <path d="M23 48 C33 42 45 41 54 44 C54 53 48 58 38 58 H23 Z" fill="#ffffff"/>
+      <text x="57" y="53" fill="#ffffff" font-family="Arial Black, sans-serif" font-weight="900" font-size="18" letter-spacing="-0.5">OUTOR</text>
+      <text x="60" y="75" text-anchor="middle" fill="#8ce600" font-family="Arial Black, sans-serif" font-weight="900" font-size="19" letter-spacing="0.4">LIMPEZA</text>
+      <text x="60" y="88" text-anchor="middle" fill="#e2e8f0" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="8.2">Mais que limpeza,</text>
+      <text x="60" y="98" text-anchor="middle" fill="#8ce600" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="9">é saúde!</text>
+    </svg>
+    <span>Enviar no WhatsApp</span>
+  </button>
+  <button style="background:#242926;color:#f1f5f9;border:1px solid #4b5563;" onclick="togglePrintMode(false)">Voltar</button>
 </div>
 
 <header>
@@ -713,24 +788,72 @@
   <!-- ==================== ABA 1: ORÇAMENTO ==================== -->
   <div id="view-orcamento" class="view active">
     <div id="printCaptureArea">
+      <!-- Marca d'água Papel-Moeda (Guilochê Verde, Preto e Cinza) -->
+      <svg class="banknote-watermark-overlay" viewBox="0 0 450 680" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="guillocheWave" width="60" height="30" patternUnits="userSpaceOnUse">
+            <path d="M0 15 Q 15 0, 30 15 T 60 15" fill="none" stroke="#8ce600" stroke-width="0.6" stroke-opacity="0.22"/>
+            <path d="M0 22 Q 15 7, 30 22 T 60 22" fill="none" stroke="#9ca3af" stroke-width="0.5" stroke-opacity="0.2"/>
+            <path d="M0 8 Q 15 23, 30 8 T 60 8" fill="none" stroke="#8ce600" stroke-width="0.45" stroke-opacity="0.16"/>
+          </pattern>
+        </defs>
+        <rect width="450" height="680" fill="url(#guillocheWave)"/>
+        <!-- Roseta Central Estilo Papel-Moeda -->
+        <g transform="translate(225, 340)">
+          <circle r="165" fill="none" stroke="#8ce600" stroke-width="1.2" stroke-opacity="0.26" stroke-dasharray="4 3"/>
+          <circle r="154" fill="none" stroke="#9ca3af" stroke-width="0.9" stroke-opacity="0.24"/>
+          <circle r="138" fill="none" stroke="#8ce600" stroke-width="1.5" stroke-opacity="0.22" stroke-dasharray="10 4 2 4"/>
+          <circle r="115" fill="none" stroke="#9ca3af" stroke-width="0.8" stroke-opacity="0.2"/>
+          <ellipse rx="150" ry="62" transform="rotate(0)" fill="none" stroke="#8ce600" stroke-width="0.8" stroke-opacity="0.2"/>
+          <ellipse rx="150" ry="62" transform="rotate(30)" fill="none" stroke="#9ca3af" stroke-width="0.8" stroke-opacity="0.2"/>
+          <ellipse rx="150" ry="62" transform="rotate(60)" fill="none" stroke="#8ce600" stroke-width="0.8" stroke-opacity="0.2"/>
+          <ellipse rx="150" ry="62" transform="rotate(90)" fill="none" stroke="#9ca3af" stroke-width="0.8" stroke-opacity="0.2"/>
+          <ellipse rx="150" ry="62" transform="rotate(120)" fill="none" stroke="#8ce600" stroke-width="0.8" stroke-opacity="0.2"/>
+          <ellipse rx="150" ry="62" transform="rotate(150)" fill="none" stroke="#9ca3af" stroke-width="0.8" stroke-opacity="0.2"/>
+          <text y="-8" text-anchor="middle" fill="#8ce600" fill-opacity="0.14" font-family="Arial Black, sans-serif" font-weight="900" font-size="26" letter-spacing="2">DOUTOR</text>
+          <text y="20" text-anchor="middle" fill="#cbd5e1" fill-opacity="0.14" font-family="Arial Black, sans-serif" font-weight="900" font-size="26" letter-spacing="2">LIMPEZA</text>
+          <text y="38" text-anchor="middle" fill="#8ce600" fill-opacity="0.18" font-family="monospace" font-weight="700" font-size="9" letter-spacing="3">DOCUMENTO ORIGINAL</text>
+        </g>
+        <!-- Cantos Ornamentais de Cédula -->
+        <path d="M12 36 V12 H36 M414 12 H438 V36 M12 644 V668 H36 M414 668 H438 V644" fill="none" stroke="#8ce600" stroke-width="2" stroke-opacity="0.45"/>
+      </svg>
+
       <div class="quote-preview-banner">
-        <div>
-          <div style="font-size:1.18rem;font-weight:900;letter-spacing:0.4px;color:var(--accent);">DOUTOR LIMPEZA</div>
-          <div style="font-size:0.75rem;color:var(--text-strong);font-weight:700;margin-top:2px;display:flex;align-items:center;gap:5px;">
-            <svg style="width:15px;height:15px;flex-shrink:0;" viewBox="0 0 48 48">
-              <path fill="#25D366" d="M24 4C12.95 4 4 12.95 4 24c0 3.53.92 6.84 2.53 9.72L4 44l10.55-2.48C17.34 43.09 20.57 44 24 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/>
-              <path fill="#FFFFFF" d="M24 7.4c9.15 0 16.6 7.45 16.6 16.6 0 9.15-7.45 16.6-16.6 16.6-3.04 0-5.98-.83-8.54-2.4l-.61-.37-6.33 1.49 1.52-6.17-.4-.63C8.2 29.88 7.4 26.98 7.4 24 7.4 14.85 14.85 7.4 24 7.4m0-3.4C12.95 4 4 12.95 4 24c0 3.53.92 6.84 2.53 9.72L4 44l10.55-2.48C17.34 43.09 20.57 44 24 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/>
-              <path fill="#FFFFFF" d="M18.92 15.22c-.38-.85-.78-.87-1.14-.88-.3-.01-.64-.01-.98-.01-.34 0-.9.13-1.37.64-.47.51-1.79 1.75-1.79 4.27 0 2.52 1.84 4.95 2.09 5.29.26.34 3.55 5.68 8.76 7.74 4.33 1.71 5.21 1.37 6.15 1.28.94-.09 3.03-1.24 3.46-2.43.43-1.2.43-2.22.3-2.43-.13-.21-.47-.34-.98-.6-.51-.26-3.03-1.49-3.5-1.66-.47-.17-.81-.26-1.15.26-.34.51-1.32 1.66-1.62 2-.3.34-.6.38-1.11.13-.51-.26-2.16-.8-4.12-2.54-1.52-1.36-2.55-3.03-2.85-3.55-.3-.51-.03-.79.23-1.04.23-.23.51-.6.77-.9.26-.3.34-.51.51-.85.17-.34.09-.64-.04-.9-.13-.26-1.12-2.77-1.57-3.78z"/>
-            </svg>
-            <span>(15) 99735-3390 - Marcel</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <!-- Logo Circular Recortado no Banner do Orçamento -->
+          <svg class="dl-round-logo" width="54" height="54" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="dlGradBanner" cx="50%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#282d2a"/>
+                <stop offset="100%" stop-color="#0b0d0c"/>
+              </radialGradient>
+            </defs>
+            <circle cx="60" cy="60" r="56" fill="url(#dlGradBanner)" stroke="#8ce600" stroke-width="4.5"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#9ca3af" stroke-width="0.8" stroke-opacity="0.45"/>
+            <path d="M23 30 H40 C48 30 53 34 54 41 C45 39 36 41 29 46 V37 H38 C42 37 44 38 44 40 H23 Z" fill="#8ce600"/>
+            <path d="M23 48 C33 42 45 41 54 44 C54 53 48 58 38 58 H23 Z" fill="#ffffff"/>
+            <text x="57" y="53" fill="#ffffff" font-family="Arial Black, sans-serif" font-weight="900" font-size="18" letter-spacing="-0.5">OUTOR</text>
+            <text x="60" y="75" text-anchor="middle" fill="#8ce600" font-family="Arial Black, sans-serif" font-weight="900" font-size="19" letter-spacing="0.4">LIMPEZA</text>
+            <text x="60" y="88" text-anchor="middle" fill="#e2e8f0" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="8.2">Mais que limpeza,</text>
+            <text x="60" y="98" text-anchor="middle" fill="#8ce600" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="9">é saúde!</text>
+          </svg>
+          <div>
+            <div style="font-size:1.05rem;font-weight:900;letter-spacing:0.4px;color:#8ce600;">DOUTOR LIMPEZA</div>
+            <div style="font-size:0.74rem;color:#ffffff;font-weight:700;margin-top:2px;display:flex;align-items:center;gap:4px;">
+              <svg style="width:14px;height:14px;flex-shrink:0;" viewBox="0 0 48 48">
+                <path fill="#25D366" d="M24 4C12.95 4 4 12.95 4 24c0 3.53.92 6.84 2.53 9.72L4 44l10.55-2.48C17.34 43.09 20.57 44 24 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/>
+                <path fill="#FFFFFF" d="M18.92 15.22c-.38-.85-.78-.87-1.14-.88-.3-.01-.64-.01-.98-.01-.34 0-.9.13-1.37.64-.47.51-1.79 1.75-1.79 4.27 0 2.52 1.84 4.95 2.09 5.29.26.34 3.55 5.68 8.76 7.74 4.33 1.71 5.21 1.37 6.15 1.28.94-.09 3.03-1.24 3.46-2.43.43-1.2.43-2.22.3-2.43-.13-.21-.47-.34-.98-.6-.51-.26-3.03-1.49-3.5-1.66-.47-.17-.81-.26-1.15.26-.34.51-1.32 1.66-1.62 2-.3.34-.6.38-1.11.13-.51-.26-2.16-.8-4.12-2.54-1.52-1.36-2.55-3.03-2.85-3.55-.3-.51-.03-.79.23-1.04.23-.23.51-.6.77-.9.26-.3.34-.51.51-.85.17-.34.09-.64-.04-.9-.13-.26-1.12-2.77-1.57-3.78z"/>
+              </svg>
+              <span>(15) 99735-3390 - Marcel</span>
+            </div>
+            <div style="font-size:0.66rem;color:#cbd5e1;margin-top:2px;">Lavagem e Higienização de Estofados</div>
           </div>
-          <div style="font-size:0.7rem;color:var(--text-soft);margin-top:2px;">Lavagem e Higienização de Estofados e Colchões</div>
         </div>
-        <div style="text-align:right;font-size:0.78rem;">
-          <div style="font-weight:800;color:var(--text-strong);">ORÇAMENTO</div>
-          <div id="printDate" style="color:var(--text-soft);">--/--/----</div>
-          <div id="printHora" style="font-weight:800;color:var(--accent);"></div>
-          <div style="font-size:0.66rem;color:var(--muted);margin-top:2px;">Válido por 10 dias</div>
+        <div style="text-align:right;font-size:0.76rem;">
+          <div style="font-weight:900;color:#ffffff;letter-spacing:0.5px;">ORÇAMENTO</div>
+          <div id="printDate" style="color:#cbd5e1;">--/--/----</div>
+          <div id="printHora" style="font-weight:800;color:#8ce600;"></div>
+          <div style="font-size:0.64rem;color:#9ca3af;margin-top:2px;">Válido por 10 dias</div>
         </div>
       </div>
 
@@ -840,7 +963,7 @@
           </div>
         </div>
 
-        <div id="obsPrintBox" style="display:none;margin-top:10px;padding:8px;background:var(--card-alt);border:1px solid var(--input-border);border-radius:6px;font-size:0.8rem;color:var(--text);"></div>
+        <div id="obsPrintBox" style="display:none;margin-top:10px;padding:8px;background:rgba(30,34,32,0.9);border:1px solid #3a3f3c;border-radius:6px;font-size:0.8rem;color:#e2e8f0;"></div>
 
         <div class="total-box">
           <div>
@@ -851,7 +974,26 @@
         </div>
 
         <div class="no-print" style="display:grid;gap:8px;margin-top:12px;">
-          <button class="btn btn-whatsapp" onclick="togglePrintMode(true)">Gerar Tela do Print (Para Enviar no WhatsApp)</button>
+          <button class="btn btn-whatsapp" onclick="togglePrintMode(true)">
+            <!-- Logo Circular Recortado Doutor Limpeza -->
+            <svg class="dl-round-logo" width="34" height="34" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="dlGradBtn" cx="50%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#282d2a"/>
+                  <stop offset="100%" stop-color="#0b0d0c"/>
+                </radialGradient>
+              </defs>
+              <circle cx="60" cy="60" r="56" fill="url(#dlGradBtn)" stroke="#8ce600" stroke-width="5"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#9ca3af" stroke-width="0.9" stroke-opacity="0.45"/>
+              <path d="M23 30 H40 C48 30 53 34 54 41 C45 39 36 41 29 46 V37 H38 C42 37 44 38 44 40 H23 Z" fill="#8ce600"/>
+              <path d="M23 48 C33 42 45 41 54 44 C54 53 48 58 38 58 H23 Z" fill="#ffffff"/>
+              <text x="57" y="53" fill="#ffffff" font-family="Arial Black, sans-serif" font-weight="900" font-size="18" letter-spacing="-0.5">OUTOR</text>
+              <text x="60" y="75" text-anchor="middle" fill="#8ce600" font-family="Arial Black, sans-serif" font-weight="900" font-size="19" letter-spacing="0.4">LIMPEZA</text>
+              <text x="60" y="88" text-anchor="middle" fill="#e2e8f0" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="8.2">Mais que limpeza,</text>
+              <text x="60" y="98" text-anchor="middle" fill="#8ce600" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="9">é saúde!</text>
+            </svg>
+            <span>Gerar Tela do Print (Enviar no WhatsApp)</span>
+          </button>
           <div class="grid-2">
             <button class="btn btn-primary" onclick="salvarOrcamento('orcamento')">Salvar Aberto</button>
             <button class="btn btn-accent" onclick="salvarOrcamento('concluido')">Aprovado (Agendar)</button>
@@ -1164,18 +1306,18 @@
       <div class="card-title"><span>O Que Há de Novo</span></div>
 
       <div class="update-item">
-        <div class="update-date">NOVO RECURSO</div>
-        <div class="update-title">Botão "Maps" Direto na Agenda</div>
+        <div class="update-date">VISUAL & SEGURANÇA</div>
+        <div class="update-title">Logo Circular Recortado & Marca d'Água Papel-Moeda</div>
         <div class="update-desc">
-          Na aba <strong>Agenda</strong>, cada serviço aprovado agora exibe um botão <strong>Maps</strong> logo abaixo do nome do cliente. Ao clicar, o aplicativo do Google Maps abre direto no endereço do atendimento.
+          O botão <strong>Enviar no WhatsApp</strong> agora exibe o emblema circular da Doutor Limpeza sem fundo quadrado, e a folha de orçamento ganhou marca d'água geométrica estilo papel-moeda na paleta oficial <strong>Verde, Preto e Cinza</strong>.
         </div>
       </div>
 
       <div class="update-item">
-        <div class="update-date">VISUAL PERSONALIZÁVEL</div>
-        <div class="update-title">Seletor de Paleta de Cores (3 Temas)</div>
+        <div class="update-date">NAVEGAÇÃO RÁPIDA</div>
+        <div class="update-title">Botão "Maps" Direto na Agenda</div>
         <div class="update-desc">
-          Use o botão de paleta no topo para alternar entre <strong>Doutor Limpeza (Preto & Verde Neon)</strong>, <strong>Azul Higienização (Claro)</strong> e <strong>Azul Noturno</strong>. A imagem enviada no WhatsApp acompanha o tema escolhido!
+          Na aba <strong>Agenda</strong>, cada serviço aprovado exibe um botão <strong>Maps</strong> logo abaixo do nome do cliente para abrir a rota direto no aplicativo Google Maps.
         </div>
       </div>
 
@@ -1183,15 +1325,7 @@
         <div class="update-date">FINANCEIRO INTELIGENTE</div>
         <div class="update-title">Caixa Real vs. Futuros (A Receber)</div>
         <div class="update-desc">
-          O <strong>Caixa (Em Mãos)</strong> soma apenas valores efetivamente pagos. Serviços aprovados que ainda serão pagos no dia do atendimento ficam separados em <strong>Futuros (A Receber)</strong> até você confirmar o recebimento.
-        </div>
-      </div>
-
-      <div class="update-item">
-        <div class="update-date">ORÇAMENTO RÁPIDO</div>
-        <div class="update-title">Inclusão Direta de Serviços e Edição por Item</div>
-        <div class="update-desc">
-          Ao selecionar um serviço cadastrado na aba <strong>Orçamento</strong>, ele é incluído automaticamente na lista sem precisar clicar em outro botão. Você também pode editar (✎) qualquer item da tabela na hora.
+          O <strong>Caixa (Em Mãos)</strong> soma apenas valores efetivamente pagos. Serviços aprovados que ainda serão pagos ficam separados em <strong>Futuros (A Receber)</strong> até você confirmar o recebimento.
         </div>
       </div>
     </div>
@@ -1203,7 +1337,7 @@
         <div class="tut-num">1</div>
         <div class="tut-body">
           <h4>Criar e Enviar Orçamento no WhatsApp</h4>
-          <p>Na aba <strong>Orçamento</strong>, escolha um cliente cadastrado (ou digite o nome e WhatsApp), selecione os serviços na lista (entram direto!), edite se precisar e toque em <strong>Gerar Tela do Print</strong> para enviar no WhatsApp.</p>
+          <p>Na aba <strong>Orçamento</strong>, escolha um cliente cadastrado (ou digite o nome e WhatsApp), selecione os serviços na lista e toque em <strong>Gerar Tela do Print</strong> para enviar com o selo papel-moeda no WhatsApp.</p>
         </div>
       </div>
 
@@ -1222,14 +1356,6 @@
           <p>Na aba <strong>Agenda</strong>, toque em qualquer horário livre para bloquear como <em>Ocupado</em>. Nos serviços aprovados abaixo da grade, toque no botão <strong>Maps</strong> abaixo do nome do cliente para abrir a rota direto no aplicativo.</p>
         </div>
       </div>
-
-      <div class="tut-step">
-        <div class="tut-num">4</div>
-        <div class="tut-body">
-          <h4>Controlar Caixa em Mãos, Futuros e Compra de Mercadorias</h4>
-          <p>Na aba <strong>Caixa</strong>, dê baixa nos valores em <em>Futuros</em> com um clique em <strong>Receber</strong>, registre compras de insumos e filtre o extrato por data ou forma de pagamento.</p>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -1245,11 +1371,11 @@
         bg: '#0c0d0c',
         headerBg: '#161917',
         cardBg: '#161817',
-        rowAlt: '#151816',
-        tableHeader: '#1c201e',
-        border: '#2d322f',
+        rowAlt: '#171a18',
+        tableHeader: '#202422',
+        border: '#323834',
         accent: '#8ce600',
-        accentSoft: 'rgba(140, 230, 0, 0.16)',
+        accentSoft: 'rgba(140, 230, 0, 0.15)',
         textStrong: '#ffffff',
         textSoft: '#cbd5e1',
         muted: '#9ca3af',
@@ -1609,7 +1735,6 @@
     const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
     if (isAndroid) {
-      // Abre diretamente o aplicativo Google Maps no Android
       window.location.href = `geo:0,0?q=${query}`;
       setTimeout(() => {
         if (!document.hidden) {
@@ -1617,7 +1742,6 @@
         }
       }, 600);
     } else if (isIOS) {
-      // Tenta abrir o app Google Maps no iOS com fallback para Apple Maps / Web
       window.location.href = `comgooglemaps://?q=${query}`;
       setTimeout(() => {
         if (!document.hidden) {
@@ -1783,16 +1907,18 @@
     ctx.lineWidth = 2;
     ctx.stroke();
 
+    drawDoutorLimpezaRoundLogo(ctx, pad + 44, pad + 46, 32);
+
     ctx.textAlign = 'left';
     ctx.fillStyle = tc.accent;
     ctx.font = '900 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('DOUTOR LIMPEZA', pad + 16, pad + 32);
+    ctx.fillText('DOUTOR LIMPEZA', pad + 88, pad + 32);
 
-    drawWhatsAppHeaderLine(ctx, pad + 16, pad + 52, tc.textStrong);
+    drawWhatsAppHeaderLine(ctx, pad + 88, pad + 52, tc.textStrong);
 
     ctx.fillStyle = tc.textSoft;
     ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('Escolha um horário livre e nos avise para reservar!', pad + 16, pad + 72);
+    ctx.fillText('Escolha um horário livre e nos avise para reservar!', pad + 88, pad + 72);
 
     const iniStr = fmtDataBR(toISODate(dias[0]));
     const fimStr = fmtDataBR(toISODate(dias[dias.length - 1]));
@@ -2240,7 +2366,122 @@
     if (enable) window.scrollTo(0, 0);
   }
 
-  // ==================== GERAR IMAGEM DO ORÇAMENTO (ACOMPANHA O TEMA ESCOLHIDO) ====================
+  // ==================== DESENHAR LOGO REDONDO & MARCA D'ÁGUA PAPEL-MOEDA NO CANVAS ====================
+  function drawDoutorLimpezaRoundLogo(ctx, cx, cy, r) {
+    ctx.save();
+    // Sombra sutil do emblema redondo recortado
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 2;
+
+    const grad = ctx.createRadialGradient(cx, cy - r * 0.25, r * 0.1, cx, cy, r);
+    grad.addColorStop(0, '#2a302c');
+    grad.addColorStop(1, '#0b0d0c');
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    ctx.shadowColor = 'transparent';
+    ctx.lineWidth = Math.max(2, r * 0.085);
+    ctx.strokeStyle = '#8ce600';
+    ctx.stroke();
+
+    // Anel interno cinza metálico
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.87, 0, Math.PI * 2);
+    ctx.lineWidth = 0.8;
+    ctx.strokeStyle = 'rgba(156, 163, 175, 0.5)';
+    ctx.stroke();
+
+    // Tipografia Doutor Limpeza dentro do círculo
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#8ce600';
+    ctx.font = `900 ${Math.round(r * 0.34)}px Arial Black, sans-serif`;
+    ctx.fillText('DOUTOR', cx, cy - r * 0.12);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `900 ${Math.round(r * 0.33)}px Arial Black, sans-serif`;
+    ctx.fillText('LIMPEZA', cx, cy + r * 0.22);
+
+    ctx.fillStyle = '#8ce600';
+    ctx.font = `italic 700 ${Math.round(r * 0.17)}px Georgia, serif`;
+    ctx.fillText('é saúde!', cx, cy + r * 0.52);
+
+    ctx.restore();
+  }
+
+  function drawBanknoteWatermark(ctx, width, height) {
+    ctx.save();
+
+    // 1. Ondas guilochê de segurança em verde e cinza
+    for (let y = 16; y < height; y += 16) {
+      ctx.beginPath();
+      for (let x = 0; x <= width; x += 8) {
+        const wave = Math.sin((x + y * 1.4) * 0.045) * 4.5;
+        if (x === 0) ctx.moveTo(x, y + wave);
+        else ctx.lineTo(x, y + wave);
+      }
+      ctx.strokeStyle = (y % 32 === 0) ? 'rgba(140, 230, 0, 0.055)' : 'rgba(156, 163, 175, 0.05)';
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
+
+    // 2. Moldura dupla de papel-moeda
+    const m1 = 10;
+    const m2 = 15;
+    roundRect(ctx, m1, m1, width - m1 * 2, height - m1 * 2, 16);
+    ctx.strokeStyle = 'rgba(140, 230, 0, 0.42)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    roundRect(ctx, m2, m2, width - m2 * 2, height - m2 * 2, 12);
+    ctx.strokeStyle = 'rgba(156, 163, 175, 0.28)';
+    ctx.lineWidth = 0.9;
+    ctx.stroke();
+
+    // 3. Roseta geométrica central de cédula
+    const cx = width / 2;
+    const cy = height * 0.54;
+    ctx.translate(cx, cy);
+
+    [185, 172, 152, 125].forEach((rad, i) => {
+      ctx.beginPath();
+      ctx.arc(0, 0, rad, 0, Math.PI * 2);
+      ctx.strokeStyle = i % 2 === 0 ? 'rgba(140, 230, 0, 0.13)' : 'rgba(156, 163, 175, 0.12)';
+      ctx.lineWidth = i === 0 ? 1.4 : 0.9;
+      if (i === 0) ctx.setLineDash([6, 4]);
+      else ctx.setLineDash([]);
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+
+    for (let deg = 0; deg < 180; deg += 15) {
+      ctx.save();
+      ctx.rotate((deg * Math.PI) / 180);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 175, 68, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = (deg % 30 === 0) ? 'rgba(140, 230, 0, 0.09)' : 'rgba(156, 163, 175, 0.08)';
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Marca d'água tipográfica central
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(140, 230, 0, 0.075)';
+    ctx.font = '900 32px Arial Black, sans-serif';
+    ctx.fillText('DOUTOR', 0, -10);
+    ctx.fillStyle = 'rgba(203, 213, 225, 0.075)';
+    ctx.fillText('LIMPEZA', 0, 24);
+    ctx.fillStyle = 'rgba(140, 230, 0, 0.11)';
+    ctx.font = '700 10px monospace';
+    ctx.fillText('ORÇAMENTO OFICIAL • GARANTIA DE QUALIDADE', 0, 44);
+
+    ctx.restore();
+  }
+
   function drawWhatsAppHeaderLine(ctx, x, y, textColor) {
     const s = 17;
     const ox = x;
@@ -2287,6 +2528,7 @@
     ctx.closePath();
   }
 
+  // ==================== GERAR IMAGEM DO ORÇAMENTO (PALETA VERDE, PRETO E CINZA + MARCA D'ÁGUA PAPEL-MOEDA) ====================
   async function enviarOrcamentoWhatsApp() {
     const nome = document.getElementById('cliNome').value.trim() || 'Cliente';
     const tel = document.getElementById('cliTel').value.trim();
@@ -2295,14 +2537,28 @@
     const hora = document.getElementById('orcHora').value;
     const obs = document.getElementById('orcObs').value.trim();
     const { sub, desc, total } = calcTotalOrcamento();
-    const tc = getTemaCanvas();
+
+    // Paleta oficial Verde Neon, Preto e Cinza
+    const tc = {
+      bg: '#0c0d0c',
+      headerBg: 'rgba(22, 25, 23, 0.92)',
+      cardBg: 'rgba(20, 23, 21, 0.86)',
+      rowAlt: 'rgba(30, 34, 32, 0.65)',
+      tableHeader: '#1e2220',
+      border: '#343a36',
+      accent: '#8ce600',
+      accentSoft: 'rgba(140, 230, 0, 0.14)',
+      textStrong: '#ffffff',
+      textSoft: '#cbd5e1',
+      muted: '#9ca3af'
+    };
 
     const scale = 2;
     const width = 540;
     const pad = 24;
     const innerW = width - pad * 2;
 
-    let height = 264 + (itensOrcamento.length * 46) + 120;
+    let height = 272 + (itensOrcamento.length * 46) + 120;
     if (end) height += 26;
     if (desc > 0) height += 48;
     if (obs) height += 44;
@@ -2313,41 +2569,52 @@
     const ctx = canvas.getContext('2d');
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = tc.bg;
+    // Fundo Preto/Cinza Profundo
+    const bgGrad = ctx.createRadialGradient(width / 2, height / 2, 40, width / 2, height / 2, width);
+    bgGrad.addColorStop(0, '#161917');
+    bgGrad.addColorStop(1, '#090a09');
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, width, height);
 
-    roundRect(ctx, pad, pad, innerW, 96, 12);
+    // Marca d'água Papel-Moeda (Guilochê Verde, Preto e Cinza)
+    drawBanknoteWatermark(ctx, width, height);
+
+    // Cabeçalho com Logo Circular Recortado
+    roundRect(ctx, pad, pad, innerW, 98, 12);
     ctx.fillStyle = tc.headerBg;
     ctx.fill();
     ctx.strokeStyle = tc.accent;
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.font = '900 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    // Emblema Circular Doutor Limpeza (Sem fundo quadrado)
+    drawDoutorLimpezaRoundLogo(ctx, pad + 46, pad + 49, 34);
+
+    ctx.font = '900 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillStyle = tc.accent;
-    ctx.fillText('DOUTOR LIMPEZA', pad + 18, pad + 35);
+    ctx.fillText('DOUTOR LIMPEZA', pad + 90, pad + 35);
 
-    drawWhatsAppHeaderLine(ctx, pad + 18, pad + 56, tc.textStrong);
+    drawWhatsAppHeaderLine(ctx, pad + 90, pad + 56, tc.textStrong);
 
     ctx.fillStyle = tc.textSoft;
-    ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('Lavagem e Higienização de Estofados e Colchões', pad + 18, pad + 75);
+    ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText('Lavagem e Higienização de Estofados', pad + 90, pad + 75);
 
     ctx.textAlign = 'right';
     ctx.fillStyle = tc.textStrong;
     ctx.font = '800 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('ORÇAMENTO', width - pad - 18, pad + 32);
+    ctx.fillText('ORÇAMENTO', width - pad - 16, pad + 32);
 
     ctx.font = '800 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.fillStyle = tc.accent;
-    ctx.fillText(`${data} às ${hora}`, width - pad - 18, pad + 52);
+    ctx.fillText(`${data} às ${hora}`, width - pad - 16, pad + 52);
 
     ctx.fillStyle = tc.muted;
     ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('Orçamento válido por 10 dias', width - pad - 18, pad + 72);
+    ctx.fillText('Válido por 10 dias', width - pad - 16, pad + 72);
 
-    let y = pad + 112;
+    let y = pad + 114;
     const clientBoxH = end ? 88 : 64;
     roundRect(ctx, pad, y, innerW, clientBoxH, 10);
     ctx.fillStyle = tc.cardBg;
