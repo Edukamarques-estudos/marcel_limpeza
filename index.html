@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0c0d0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Doutor Limpeza">
+<link id="pwaManifestLink" rel="manifest" href="">
+<link id="appleTouchIcon" rel="apple-touch-icon" href="">
 <title>Doutor Limpeza - Orçamentos, Agenda & Financeiro</title>
 <style>
   /* ==================== TEMA 1: DOUTOR LIMPEZA (PRETO, CINZA & VERDE NEON) ==================== */
@@ -137,19 +143,42 @@
     box-shadow: 0 4px 14px rgba(0,0,0,0.32);
   }
   .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
-  .brand-wrap { display: flex; flex-direction: column; }
-  .brand { font-size: 1.18rem; font-weight: 900; letter-spacing: 0.5px; color: var(--accent); text-shadow: 0 0 12px var(--accent-glow); }
-  .brand-sub { font-size: 0.76rem; color: var(--text-strong); font-weight: 700; margin-top: 2px; display: flex; align-items: center; gap: 5px; }
-  .brand-row { display: flex; align-items: center; gap: 8px; position: relative; }
-  .top-actions { display: flex; align-items: center; gap: 6px; }
+  .brand-wrap { display: flex; flex-direction: column; min-width: 0; }
+  .brand { font-size: 1.14rem; font-weight: 900; letter-spacing: 0.4px; color: var(--accent); text-shadow: 0 0 12px var(--accent-glow); white-space: nowrap; }
+  .brand-sub { font-size: 0.74rem; color: var(--text-strong); font-weight: 700; margin-top: 2px; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .brand-row { display: flex; align-items: center; gap: 6px; position: relative; }
+  .top-actions { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+
+  .install-btn {
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    color: var(--accent-contrast);
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.68rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    box-shadow: 0 0 10px var(--accent-glow);
+  }
+  .install-btn:active { transform: scale(0.96); }
+  .install-btn.installed {
+    background: var(--card-alt);
+    color: var(--accent);
+    border-color: var(--accent-border);
+    box-shadow: none;
+  }
 
   .theme-btn {
     background: var(--card-alt);
     border: 1px solid var(--accent-border);
     color: var(--accent);
-    padding: 4px 8px;
+    padding: 4px 7px;
     border-radius: 12px;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 800;
     cursor: pointer;
     display: inline-flex;
@@ -159,8 +188,8 @@
   }
   .theme-btn:active { transform: scale(0.96); }
   .theme-dot {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--accent);
     display: inline-block;
@@ -173,8 +202,8 @@
     border: 1px solid var(--input-border);
     color: var(--accent);
     border-radius: 50%;
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -245,7 +274,7 @@
   .notif-item:hover, .notif-item:active { background: var(--card-alt); }
   .notif-item:last-child { border-bottom: none; }
   .notif-empty { padding: 14px; text-align: center; color: var(--muted); font-size: 0.78rem; }
-  .sync-badge { font-size: 0.7rem; padding: 4px 8px; border-radius: 12px; background: var(--card-alt); color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .sync-badge { font-size: 0.66rem; padding: 4px 7px; border-radius: 12px; background: var(--card-alt); color: var(--muted); font-weight: 700; white-space: nowrap; }
   .sync-ok { background: var(--green-bg); color: var(--green); border: 1px solid var(--accent-border); }
   .sync-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
 
@@ -284,6 +313,7 @@
 
   /* Forms */
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-end-cidade { display: grid; grid-template-columns: 1.55fr 1fr; gap: 8px; }
   .grid-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 6px; }
   .form-group { margin-bottom: 10px; }
   label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
@@ -722,7 +752,6 @@
       </defs>
       <circle cx="60" cy="60" r="56" fill="url(#dlGradFloat)" stroke="#8ce600" stroke-width="5"/>
       <circle cx="60" cy="60" r="50" fill="none" stroke="#9ca3af" stroke-width="0.9" stroke-opacity="0.45"/>
-      <!-- D estilizado verde e branco -->
       <path d="M23 30 H40 C48 30 53 34 54 41 C45 39 36 41 29 46 V37 H38 C42 37 44 38 44 40 H23 Z" fill="#8ce600"/>
       <path d="M23 48 C33 42 45 41 54 44 C54 53 48 58 38 58 H23 Z" fill="#ffffff"/>
       <text x="57" y="53" fill="#ffffff" font-family="Arial Black, sans-serif" font-weight="900" font-size="18" letter-spacing="-0.5">OUTOR</text>
@@ -756,7 +785,7 @@
       </div>
       <div class="brand-sub">
         <!-- Logo Oficial WhatsApp SVG -->
-        <svg style="width:16px;height:16px;flex-shrink:0;" viewBox="0 0 48 48">
+        <svg style="width:15px;height:15px;flex-shrink:0;" viewBox="0 0 48 48">
           <path fill="#25D366" d="M24 4C12.95 4 4 12.95 4 24c0 3.53.92 6.84 2.53 9.72L4 44l10.55-2.48C17.34 43.09 20.57 44 24 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/>
           <path fill="#FFFFFF" d="M24 7.4c9.15 0 16.6 7.45 16.6 16.6 0 9.15-7.45 16.6-16.6 16.6-3.04 0-5.98-.83-8.54-2.4l-.61-.37-6.33 1.49 1.52-6.17-.4-.63C8.2 29.88 7.4 26.98 7.4 24 7.4 14.85 14.85 7.4 24 7.4m0-3.4C12.95 4 4 12.95 4 24c0 3.53.92 6.84 2.53 9.72L4 44l10.55-2.48C17.34 43.09 20.57 44 24 44c11.05 0 20-8.95 20-20S35.05 4 24 4z"/>
           <path fill="#FFFFFF" d="M18.92 15.22c-.38-.85-.78-.87-1.14-.88-.3-.01-.64-.01-.98-.01-.34 0-.9.13-1.37.64-.47.51-1.79 1.75-1.79 4.27 0 2.52 1.84 4.95 2.09 5.29.26.34 3.55 5.68 8.76 7.74 4.33 1.71 5.21 1.37 6.15 1.28.94-.09 3.03-1.24 3.46-2.43.43-1.2.43-2.22.3-2.43-.13-.21-.47-.34-.98-.6-.51-.26-3.03-1.49-3.5-1.66-.47-.17-.81-.26-1.15.26-.34.51-1.32 1.66-1.62 2-.3.34-.6.38-1.11.13-.51-.26-2.16-.8-4.12-2.54-1.52-1.36-2.55-3.03-2.85-3.55-.3-.51-.03-.79.23-1.04.23-.23.51-.6.77-.9.26-.3.34-.51.51-.85.17-.34.09-.64-.04-.9-.13-.26-1.12-2.77-1.57-3.78z"/>
@@ -765,6 +794,10 @@
       </div>
     </div>
     <div class="top-actions">
+      <button type="button" class="install-btn" id="installAppBtn" onclick="instalarAplicativo()" title="Instalar no celular como aplicativo">
+        <svg style="width:12px;height:12px;fill:currentColor;" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        <span id="installAppLabel">Instalar App</span>
+      </button>
       <button type="button" class="theme-btn" id="themeToggleBtn" onclick="alternarTema()" title="Alternar Paleta de Cores">
         <span class="theme-dot"></span>
         <span id="themeNameLabel">Neon</span>
@@ -878,9 +911,15 @@
             <input type="tel" id="cliTel" placeholder="(15) 99999-9999">
           </div>
         </div>
-        <div class="form-group">
-          <label>Endereço</label>
-          <input type="text" id="cliEnd" placeholder="Ex: Rua das Flores, 123">
+        <div class="grid-end-cidade">
+          <div class="form-group">
+            <label>Endereço</label>
+            <input type="text" id="cliEnd" placeholder="Ex: Rua das Flores, 123">
+          </div>
+          <div class="form-group">
+            <label>Cidade</label>
+            <input type="text" id="cliCidade" placeholder="Ex: Sorocaba">
+          </div>
         </div>
         <div class="grid-2">
           <div class="form-group" style="margin-bottom:0;">
@@ -1065,9 +1104,15 @@
           <input type="tel" id="cadCliTel" placeholder="(15) 99999-9999">
         </div>
       </div>
-      <div class="form-group">
-        <label>Endereço Completo</label>
-        <input type="text" id="cadCliEnd" placeholder="Ex: Rua das Flores, 123 - Centro">
+      <div class="grid-end-cidade">
+        <div class="form-group">
+          <label>Endereço Completo</label>
+          <input type="text" id="cadCliEnd" placeholder="Ex: Rua das Flores, 123 - Centro">
+        </div>
+        <div class="form-group">
+          <label>Cidade</label>
+          <input type="text" id="cadCliCidade" placeholder="Ex: Sorocaba">
+        </div>
       </div>
       <div class="form-group">
         <label>Observações do Cliente (Opcional)</label>
@@ -1081,14 +1126,14 @@
         <span>Clientes Cadastrados (<span id="totalClientesCount">0</span>)</span>
       </div>
       <div class="form-group">
-        <input type="text" id="buscaClienteInput" placeholder="Buscar por nome, telefone ou endereço..." oninput="renderClientes()">
+        <input type="text" id="buscaClienteInput" placeholder="Buscar por nome, telefone, cidade ou endereço..." oninput="renderClientes()">
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Cliente / Contato</th>
-              <th>Endereço</th>
+              <th>Endereço / Cidade</th>
               <th style="text-align:center;width:54px;">Serviços</th>
               <th style="width:105px;text-align:right;">Ações</th>
             </tr>
@@ -1306,18 +1351,26 @@
       <div class="card-title"><span>O Que Há de Novo</span></div>
 
       <div class="update-item">
-        <div class="update-date">VISUAL & SEGURANÇA</div>
-        <div class="update-title">Logo Circular Recortado & Marca d'Água Papel-Moeda</div>
+        <div class="update-date">ATENDIMENTO REGIONAL</div>
+        <div class="update-title">Campo "Cidade" no Orçamento, Print & Maps</div>
         <div class="update-desc">
-          O botão <strong>Enviar no WhatsApp</strong> agora exibe o emblema circular da Doutor Limpeza sem fundo quadrado, e a folha de orçamento ganhou marca d'água geométrica estilo papel-moeda na paleta oficial <strong>Verde, Preto e Cinza</strong>.
+          Agora você pode informar a <strong>Cidade</strong> do atendimento ao lado do endereço. Ela aparece na <strong>Tela do Print</strong>, na imagem enviada pelo WhatsApp, fica salva no cadastro do cliente e é usada automaticamente no botão <strong>Maps</strong> da Agenda.
         </div>
       </div>
 
       <div class="update-item">
-        <div class="update-date">NAVEGAÇÃO RÁPIDA</div>
-        <div class="update-title">Botão "Maps" Direto na Agenda</div>
+        <div class="update-date">APLICATIVO NO CELULAR</div>
+        <div class="update-title">Botão "Instalar App" na Tela Principal</div>
         <div class="update-desc">
-          Na aba <strong>Agenda</strong>, cada serviço aprovado exibe um botão <strong>Maps</strong> logo abaixo do nome do cliente para abrir a rota direto no aplicativo Google Maps.
+          Toque no botão verde <strong>Instalar App</strong> no topo da tela para adicionar o Doutor Limpeza à tela inicial do seu celular e abri-lo em tela cheia como um aplicativo nativo.
+        </div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">VISUAL & SEGURANÇA</div>
+        <div class="update-title">Logo Circular Recortado & Marca d'Água Papel-Moeda</div>
+        <div class="update-desc">
+          O botão <strong>Enviar no WhatsApp</strong> exibe o emblema circular da Doutor Limpeza sem fundo quadrado, e a folha de orçamento traz marca d'água geométrica estilo papel-moeda na paleta oficial <strong>Verde, Preto e Cinza</strong>.
         </div>
       </div>
 
@@ -1336,16 +1389,16 @@
       <div class="tut-step">
         <div class="tut-num">1</div>
         <div class="tut-body">
-          <h4>Criar e Enviar Orçamento no WhatsApp</h4>
-          <p>Na aba <strong>Orçamento</strong>, escolha um cliente cadastrado (ou digite o nome e WhatsApp), selecione os serviços na lista e toque em <strong>Gerar Tela do Print</strong> para enviar com o selo papel-moeda no WhatsApp.</p>
+          <h4>Instalar como Aplicativo no Celular</h4>
+          <p>Toque em <strong>Instalar App</strong> no cabeçalho superior (ou em <em>Adicionar à Tela Inicial</em> no menu do navegador) para ter o ícone da Doutor Limpeza direto no celular.</p>
         </div>
       </div>
 
       <div class="tut-step">
         <div class="tut-num">2</div>
         <div class="tut-body">
-          <h4>Aprovar Serviço e Definir Pagamento (Pago ou Futuros)</h4>
-          <p>Ao clicar em <strong>Aprovado (Agendar)</strong>, o horário é reservado na <strong>Agenda</strong>. Se já foi pago, entra no <strong>Caixa</strong>; se for receber depois, fica em <strong>Futuros (A Receber)</strong>.</p>
+          <h4>Criar e Enviar Orçamento com Cidade no WhatsApp</h4>
+          <p>Na aba <strong>Orçamento</strong>, preencha o cliente, endereço e <strong>Cidade</strong>, adicione os serviços e toque em <strong>Gerar Tela do Print</strong> para compartilhar no WhatsApp.</p>
         </div>
       </div>
 
@@ -1353,7 +1406,7 @@
         <div class="tut-num">3</div>
         <div class="tut-body">
           <h4>Gerenciar Horários Livres e Abrir Rota no Maps</h4>
-          <p>Na aba <strong>Agenda</strong>, toque em qualquer horário livre para bloquear como <em>Ocupado</em>. Nos serviços aprovados abaixo da grade, toque no botão <strong>Maps</strong> abaixo do nome do cliente para abrir a rota direto no aplicativo.</p>
+          <p>Na aba <strong>Agenda</strong>, toque em qualquer horário livre para bloquear como <em>Ocupado</em>. Nos serviços aprovados abaixo da grade, toque no botão <strong>Maps</strong> para abrir a rota com endereço e cidade direto no aplicativo.</p>
         </div>
       </div>
     </div>
@@ -1362,6 +1415,128 @@
 </div>
 
 <script>
+  // ==================== PWA: MANIFESTO DINÂMICO, ÍCONE & INSTALAÇÃO NO CELULAR ====================
+  let deferredInstallPrompt = null;
+
+  (function configurarManifestoPWA() {
+    const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120">
+      <rect width="120" height="120" rx="26" fill="#0c0d0c"/>
+      <circle cx="60" cy="60" r="52" fill="#181b19" stroke="#8ce600" stroke-width="5"/>
+      <path d="M23 30 H40 C48 30 53 34 54 41 C45 39 36 41 29 46 V37 H38 C42 37 44 38 44 40 H23 Z" fill="#8ce600"/>
+      <path d="M23 48 C33 42 45 41 54 44 C54 53 48 58 38 58 H23 Z" fill="#ffffff"/>
+      <text x="57" y="53" fill="#ffffff" font-family="Arial Black, sans-serif" font-weight="900" font-size="18" letter-spacing="-0.5">OUTOR</text>
+      <text x="60" y="75" text-anchor="middle" fill="#8ce600" font-family="Arial Black, sans-serif" font-weight="900" font-size="19" letter-spacing="0.4">LIMPEZA</text>
+      <text x="60" y="92" text-anchor="middle" fill="#e2e8f0" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="8.5">Mais que limpeza, é saúde!</text>
+    </svg>`;
+    const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
+    const appleIcon = document.getElementById('appleTouchIcon');
+    if (appleIcon) appleIcon.href = iconDataUrl;
+
+    const manifestObj = {
+      name: 'Doutor Limpeza - Orçamentos & Agenda',
+      short_name: 'Doutor Limpeza',
+      description: 'Orçamentos, Agenda, Clientes e Caixa da Doutor Limpeza',
+      start_url: window.location.href,
+      display: 'standalone',
+      background_color: '#0c0d0c',
+      theme_color: '#0c0d0c',
+      orientation: 'portrait',
+      icons: [
+        {
+          src: iconDataUrl,
+          sizes: '192x192',
+          type: 'image/svg+xml',
+          purpose: 'any maskable'
+        },
+        {
+          src: iconDataUrl,
+          sizes: '512x512',
+          type: 'image/svg+xml',
+          purpose: 'any maskable'
+        }
+      ]
+    };
+
+    try {
+      const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      const manifestUrl = URL.createObjectURL(blob);
+      const linkEl = document.getElementById('pwaManifestLink');
+      if (linkEl) linkEl.href = manifestUrl;
+    } catch (e) {}
+
+    // Registra Service Worker leve via Blob para habilitar o prompt nativo de instalação no Android/Chrome
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      const swCode = `
+        self.addEventListener('install', (e) => self.skipWaiting());
+        self.addEventListener('activate', (e) => self.clients.claim());
+        self.addEventListener('fetch', (e) => {});
+      `;
+      try {
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      } catch (e) {}
+    }
+  })();
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const btn = document.getElementById('installAppBtn');
+    const lbl = document.getElementById('installAppLabel');
+    if (btn && lbl) {
+      btn.classList.remove('installed');
+      lbl.textContent = 'Instalar App';
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    const btn = document.getElementById('installAppBtn');
+    const lbl = document.getElementById('installAppLabel');
+    if (btn && lbl) {
+      btn.classList.add('installed');
+      lbl.textContent = 'App Instalado';
+    }
+  });
+
+  (function verificarModoStandalone() {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      const btn = document.getElementById('installAppBtn');
+      const lbl = document.getElementById('installAppLabel');
+      if (btn && lbl) {
+        btn.classList.add('installed');
+        lbl.textContent = 'App Ativo';
+      }
+    }
+  })();
+
+  async function instalarAplicativo() {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      alert('O aplicativo Doutor Limpeza já está instalado e rodando em modo app no seu celular!');
+      return;
+    }
+
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        deferredInstallPrompt = null;
+      }
+      return;
+    }
+
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isIOS) {
+      alert('Para instalar no iPhone/iPad:\n\n1. Toque no ícone Compartilhar (quadrado com seta para cima) na barra do Safari.\n2. Role para baixo e toque em "Adicionar à Tela de Início".');
+    } else {
+      alert('Para instalar como aplicativo no celular:\n\n1. Toque nos 3 pontinhos (⋮) no canto superior direito do navegador.\n2. Toque em "Instalar aplicativo" ou "Adicionar à tela inicial".');
+    }
+  }
+
   // ==================== SELETOR DE TEMAS / PALETAS DE CORES ====================
   const TEMAS_DISPONIVEIS = [
     {
@@ -1522,7 +1697,8 @@
       const isLembrete = n.tipo === 'lembrete';
       const titulo = isLembrete ? `⏰ ${n.titulo || 'Serviço Próximo'}` : '✓ Orçamento Aprovado';
       const corTitulo = isLembrete ? 'var(--amber)' : 'var(--accent)';
-      const endInfo = isLembrete && n.end ? `<div style="font-size:0.68rem;color:var(--muted);margin-top:1px;">📍 ${n.end}</div>` : '';
+      const localCompleto = [n.end, n.cidade].filter(Boolean).join(' - ');
+      const endInfo = isLembrete && localCompleto ? `<div style="font-size:0.68rem;color:var(--muted);margin-top:1px;">📍 ${localCompleto}</div>` : '';
       return `
         <div class="notif-item" onclick="abrirNotificacao(${idx})">
           <div style="font-weight:800;color:${corTitulo};">${titulo}</div>
@@ -1565,6 +1741,7 @@
       data: orc.data,
       hora: orc.hora || '09:00',
       end: orc.end || '',
+      cidade: orc.cidade || '',
       total: orc.total,
       createdAt: Date.now()
     });
@@ -1637,6 +1814,7 @@
         data: o.data,
         hora: o.hora || '09:00',
         end: o.end || '',
+        cidade: o.cidade || '',
         total: o.total,
         createdAt: Date.now()
       });
@@ -1708,29 +1886,38 @@
     return `${d}/${m}/${y.slice(2)}`;
   };
 
-  // ==================== ABRIR GOOGLE MAPS DIRETO NO APLICATIVO ====================
-  function obterEnderecoOrcamento(o) {
-    if (o && o.end && o.end.trim()) return o.end.trim();
-    const nome = (o?.nome || '').trim().toLowerCase();
-    const tel = String(o?.tel || '').replace(/\D/g, '');
-    const cli = Object.values(dbData.clientes || {}).find(c => {
-      const cTel = String(c.tel || '').replace(/\D/g, '');
-      if (tel.length >= 8 && cTel === tel) return true;
-      return (c.nome || '').trim().toLowerCase() === nome;
-    });
-    return (cli && cli.end) ? cli.end.trim() : '';
+  // ==================== ABRIR GOOGLE MAPS DIRETO NO APLICATIVO (ENDEREÇO + CIDADE) ====================
+  function obterLocalizacaoCompletaOrcamento(o) {
+    let end = (o && o.end) ? o.end.trim() : '';
+    let cidade = (o && o.cidade) ? o.cidade.trim() : '';
+
+    if (!end || !cidade) {
+      const nome = (o?.nome || '').trim().toLowerCase();
+      const tel = String(o?.tel || '').replace(/\D/g, '');
+      const cli = Object.values(dbData.clientes || {}).find(c => {
+        const cTel = String(c.tel || '').replace(/\D/g, '');
+        if (tel.length >= 8 && cTel === tel) return true;
+        return (c.nome || '').trim().toLowerCase() === nome;
+      });
+      if (cli) {
+        if (!end && cli.end) end = cli.end.trim();
+        if (!cidade && cli.cidade) cidade = cli.cidade.trim();
+      }
+    }
+
+    return [end, cidade].filter(Boolean).join(', ');
   }
 
   function abrirNoMaps(e, orcId) {
     if (e) e.stopPropagation();
     const o = (dbData.orcamentos || {})[orcId];
-    const endereco = obterEnderecoOrcamento(o);
-    if (!endereco) {
-      alert('Este cliente ainda não possui endereço cadastrado. Edite o orçamento ou o cadastro do cliente para informar o endereço.');
+    const destino = obterLocalizacaoCompletaOrcamento(o);
+    if (!destino) {
+      alert('Este cliente ainda não possui endereço ou cidade cadastrada. Edite o orçamento ou o cadastro do cliente para informar o local.');
       return;
     }
 
-    const query = encodeURIComponent(endereco);
+    const query = encodeURIComponent(destino);
     const isAndroid = /Android/i.test(navigator.userAgent);
     const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
@@ -1819,7 +2006,7 @@
 
         if (aprovado) {
           html += `<td>
-            <button type="button" class="slot-btn slot-aprovado" onclick="carregarOrcamento('${aprovado.id}')" title="Aprovado: ${aprovado.nome}">
+            <button type="button" class="slot-btn slot-aprovado" onclick="carregarOrcamento('${aprovado.id}')" title="Aprovado: ${aprovado.nome}${aprovado.cidade ? ' (' + aprovado.cidade + ')' : ''}">
               <span>✓ Ok</span>
               <span class="slot-sub">${aprovado.nome}</span>
             </button>
@@ -1852,18 +2039,18 @@
       tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:14px;">Nenhum orçamento aprovado agendado ainda.</td></tr>';
     } else {
       tbody.innerHTML = listaAprovados.map(o => {
-        const endCliente = obterEnderecoOrcamento(o);
+        const localCompleto = obterLocalizacaoCompletaOrcamento(o);
         return `
         <tr onclick="carregarOrcamento('${o.id}')" style="cursor:pointer;">
           <td style="white-space:nowrap;"><strong>${fmtDataBR(o.data)}</strong><br><span style="font-size:0.75rem;color:var(--accent);font-weight:800;">${o.hora || '09:00'}</span></td>
           <td>
             <strong>${o.nome}</strong>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn-maps" onclick="abrirNoMaps(event, '${o.id}')" title="${endCliente ? 'Abrir rota para: ' + endCliente : 'Endereço não cadastrado'}">
+              <button type="button" class="btn-maps" onclick="abrirNoMaps(event, '${o.id}')" title="${localCompleto ? 'Abrir rota para: ' + localCompleto : 'Endereço não cadastrado'}">
                 <svg style="width:10px;height:10px;fill:currentColor;" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
                 Maps
               </button>
-              ${endCliente ? `<span style="font-size:0.69rem;color:var(--text-soft);">${endCliente}</span>` : ''}
+              ${localCompleto ? `<span style="font-size:0.69rem;color:var(--text-soft);">${localCompleto}</span>` : ''}
             </div>
             <span style="font-size:0.74rem;color:var(--muted);display:block;margin-top:2px;">${(o.itens || []).map(i => i.desc).join(', ')}</span>
           </td>
@@ -2052,6 +2239,7 @@
       if (!nome || nome.toLowerCase() === 'cliente avulso') return;
       const tel = (o.tel || '').trim();
       const end = (o.end || '').trim();
+      const cidade = (o.cidade || '').trim();
       const chave = normalizarChaveCliente(nome, tel);
 
       let existente = dbData.clientes[chave] || Object.values(dbData.clientes).find(c => {
@@ -2067,6 +2255,7 @@
           nome,
           tel,
           end,
+          cidade,
           obs: '',
           updatedAt: o.updatedAt || Date.now()
         };
@@ -2074,9 +2263,11 @@
       } else {
         if (!existente.tel && tel) { existente.tel = tel; mudou = true; }
         if (!existente.end && end) { existente.end = end; mudou = true; }
+        if (!existente.cidade && cidade) { existente.cidade = cidade; mudou = true; }
         if ((o.updatedAt || 0) > (existente.updatedAt || 0)) {
           if (tel) existente.tel = tel;
           if (end) existente.end = end;
+          if (cidade) existente.cidade = cidade;
           existente.nome = nome;
           existente.updatedAt = o.updatedAt;
           mudou = true;
@@ -2102,7 +2293,7 @@
     if (sel) {
       sel.innerHTML = `<option value="">-- Clique na seta para escolher (${todos.length} clientes) --</option>` +
         todos.map(c => {
-          const infoExtra = c.tel ? ` • ${c.tel}` : (c.end ? ` • ${c.end}` : '');
+          const infoExtra = c.cidade ? ` • ${c.cidade}` : (c.tel ? ` • ${c.tel}` : '');
           return `<option value="${c.id}">${c.nome}${infoExtra}</option>`;
         }).join('');
     }
@@ -2118,7 +2309,8 @@
       ? todos.filter(c =>
           (c.nome || '').toLowerCase().includes(termo) ||
           (c.tel || '').toLowerCase().includes(termo) ||
-          (c.end || '').toLowerCase().includes(termo)
+          (c.end || '').toLowerCase().includes(termo) ||
+          (c.cidade || '').toLowerCase().includes(termo)
         )
       : todos;
 
@@ -2144,7 +2336,10 @@
             ${c.tel ? `<br><span style="font-size:0.74rem;color:var(--accent);font-weight:700;">${c.tel}</span>` : ''}
             ${c.obs ? `<br><span style="font-size:0.7rem;color:var(--muted);">${c.obs}</span>` : ''}
           </td>
-          <td style="font-size:0.78rem;color:var(--text-soft);">${c.end || '<span style="color:var(--muted);">Sem endereço</span>'}</td>
+          <td style="font-size:0.78rem;color:var(--text-soft);">
+            ${c.end || '<span style="color:var(--muted);">Sem endereço</span>'}
+            ${c.cidade ? `<br><span style="font-size:0.72rem;color:var(--accent);font-weight:700;">📍 ${c.cidade}</span>` : ''}
+          </td>
           <td style="text-align:center;font-weight:800;">${qtdServicos}</td>
           <td style="text-align:right;white-space:nowrap;">
             <button class="btn btn-sm btn-accent" onclick="usarClienteNoOrcamento('${c.id}')" title="Fazer Orçamento">Orçar</button>
@@ -2165,6 +2360,7 @@
       document.getElementById('cliNome').value = c.nome || '';
       document.getElementById('cliTel').value = c.tel || '';
       document.getElementById('cliEnd').value = c.end || '';
+      document.getElementById('cliCidade').value = c.cidade || '';
       if (c.obs && !document.getElementById('orcObs').value.trim()) {
         document.getElementById('orcObs').value = c.obs;
       }
@@ -2179,6 +2375,7 @@
     document.getElementById('cliNome').value = c.nome || '';
     document.getElementById('cliTel').value = c.tel || '';
     document.getElementById('cliEnd').value = c.end || '';
+    document.getElementById('cliCidade').value = c.cidade || '';
     if (c.obs) document.getElementById('orcObs').value = c.obs;
     switchTab('orcamento', document.querySelectorAll('.tab-btn')[0]);
   }
@@ -2190,6 +2387,7 @@
     document.getElementById('cadCliNome').value = c.nome || '';
     document.getElementById('cadCliTel').value = c.tel || '';
     document.getElementById('cadCliEnd').value = c.end || '';
+    document.getElementById('cadCliCidade').value = c.cidade || '';
     document.getElementById('cadCliObs').value = c.obs || '';
     document.getElementById('formClienteTitulo').textContent = 'Editando Cliente';
     document.getElementById('btnSalvarCliente').textContent = 'Salvar Alterações do Cliente';
@@ -2201,6 +2399,7 @@
     document.getElementById('cadCliNome').value = '';
     document.getElementById('cadCliTel').value = '';
     document.getElementById('cadCliEnd').value = '';
+    document.getElementById('cadCliCidade').value = '';
     document.getElementById('cadCliObs').value = '';
     document.getElementById('formClienteTitulo').textContent = 'Cadastrar / Editar Cliente';
     document.getElementById('btnSalvarCliente').textContent = '+ Salvar Cliente';
@@ -2210,6 +2409,7 @@
     const nome = document.getElementById('cadCliNome').value.trim();
     const tel = document.getElementById('cadCliTel').value.trim();
     const end = document.getElementById('cadCliEnd').value.trim();
+    const cidade = document.getElementById('cadCliCidade').value.trim();
     const obs = document.getElementById('cadCliObs').value.trim();
 
     if (!nome) return alert('Informe o nome do cliente.');
@@ -2221,6 +2421,7 @@
       nome,
       tel,
       end,
+      cidade,
       obs,
       updatedAt: Date.now()
     };
@@ -2369,7 +2570,6 @@
   // ==================== DESENHAR LOGO REDONDO & MARCA D'ÁGUA PAPEL-MOEDA NO CANVAS ====================
   function drawDoutorLimpezaRoundLogo(ctx, cx, cy, r) {
     ctx.save();
-    // Sombra sutil do emblema redondo recortado
     ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
     ctx.shadowBlur = 8;
     ctx.shadowOffsetY = 2;
@@ -2388,14 +2588,12 @@
     ctx.strokeStyle = '#8ce600';
     ctx.stroke();
 
-    // Anel interno cinza metálico
     ctx.beginPath();
     ctx.arc(cx, cy, r * 0.87, 0, Math.PI * 2);
     ctx.lineWidth = 0.8;
     ctx.strokeStyle = 'rgba(156, 163, 175, 0.5)';
     ctx.stroke();
 
-    // Tipografia Doutor Limpeza dentro do círculo
     ctx.textAlign = 'center';
     ctx.fillStyle = '#8ce600';
     ctx.font = `900 ${Math.round(r * 0.34)}px Arial Black, sans-serif`;
@@ -2415,7 +2613,6 @@
   function drawBanknoteWatermark(ctx, width, height) {
     ctx.save();
 
-    // 1. Ondas guilochê de segurança em verde e cinza
     for (let y = 16; y < height; y += 16) {
       ctx.beginPath();
       for (let x = 0; x <= width; x += 8) {
@@ -2428,7 +2625,6 @@
       ctx.stroke();
     }
 
-    // 2. Moldura dupla de papel-moeda
     const m1 = 10;
     const m2 = 15;
     roundRect(ctx, m1, m1, width - m1 * 2, height - m1 * 2, 16);
@@ -2441,7 +2637,6 @@
     ctx.lineWidth = 0.9;
     ctx.stroke();
 
-    // 3. Roseta geométrica central de cédula
     const cx = width / 2;
     const cy = height * 0.54;
     ctx.translate(cx, cy);
@@ -2468,7 +2663,6 @@
       ctx.restore();
     }
 
-    // Marca d'água tipográfica central
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(140, 230, 0, 0.075)';
     ctx.font = '900 32px Arial Black, sans-serif';
@@ -2528,17 +2722,18 @@
     ctx.closePath();
   }
 
-  // ==================== GERAR IMAGEM DO ORÇAMENTO (PALETA VERDE, PRETO E CINZA + MARCA D'ÁGUA PAPEL-MOEDA) ====================
+  // ==================== GERAR IMAGEM DO ORÇAMENTO (COM CIDADE) ====================
   async function enviarOrcamentoWhatsApp() {
     const nome = document.getElementById('cliNome').value.trim() || 'Cliente';
     const tel = document.getElementById('cliTel').value.trim();
     const end = document.getElementById('cliEnd').value.trim();
+    const cidade = document.getElementById('cliCidade').value.trim();
+    const localLinha = [end, cidade].filter(Boolean).join(' - ');
     const data = fmtDataBR(document.getElementById('orcData').value);
     const hora = document.getElementById('orcHora').value;
     const obs = document.getElementById('orcObs').value.trim();
     const { sub, desc, total } = calcTotalOrcamento();
 
-    // Paleta oficial Verde Neon, Preto e Cinza
     const tc = {
       bg: '#0c0d0c',
       headerBg: 'rgba(22, 25, 23, 0.92)',
@@ -2559,7 +2754,7 @@
     const innerW = width - pad * 2;
 
     let height = 272 + (itensOrcamento.length * 46) + 120;
-    if (end) height += 26;
+    if (localLinha) height += 26;
     if (desc > 0) height += 48;
     if (obs) height += 44;
 
@@ -2569,17 +2764,14 @@
     const ctx = canvas.getContext('2d');
     ctx.scale(scale, scale);
 
-    // Fundo Preto/Cinza Profundo
     const bgGrad = ctx.createRadialGradient(width / 2, height / 2, 40, width / 2, height / 2, width);
     bgGrad.addColorStop(0, '#161917');
     bgGrad.addColorStop(1, '#090a09');
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, width, height);
 
-    // Marca d'água Papel-Moeda (Guilochê Verde, Preto e Cinza)
     drawBanknoteWatermark(ctx, width, height);
 
-    // Cabeçalho com Logo Circular Recortado
     roundRect(ctx, pad, pad, innerW, 98, 12);
     ctx.fillStyle = tc.headerBg;
     ctx.fill();
@@ -2587,7 +2779,6 @@
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // Emblema Circular Doutor Limpeza (Sem fundo quadrado)
     drawDoutorLimpezaRoundLogo(ctx, pad + 46, pad + 49, 34);
 
     ctx.font = '900 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
@@ -2615,7 +2806,7 @@
     ctx.fillText('Válido por 10 dias', width - pad - 16, pad + 72);
 
     let y = pad + 114;
-    const clientBoxH = end ? 88 : 64;
+    const clientBoxH = localLinha ? 88 : 64;
     roundRect(ctx, pad, y, innerW, clientBoxH, 10);
     ctx.fillStyle = tc.cardBg;
     ctx.fill();
@@ -2640,10 +2831,11 @@
       ctx.textAlign = 'left';
     }
 
-    if (end) {
+    if (localLinha) {
       ctx.fillStyle = tc.textSoft;
       ctx.font = '500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText(`Endereço: ${end}`, pad + 14, y + 66);
+      const labelLocal = end ? `Endereço: ${localLinha}` : `Cidade: ${cidade}`;
+      ctx.fillText(labelLocal, pad + 14, y + 66);
     }
 
     y += clientBoxH + 16;
@@ -2852,6 +3044,7 @@
     document.getElementById('cliNome').value = '';
     document.getElementById('cliTel').value = '';
     document.getElementById('cliEnd').value = '';
+    document.getElementById('cliCidade').value = '';
     document.getElementById('orcDesc').value = '';
     document.getElementById('orcObs').value = '';
     document.getElementById('orcData').value = hojeISO();
@@ -2905,6 +3098,7 @@
     const nome = document.getElementById('cliNome').value.trim() || 'Cliente Avulso';
     const tel = document.getElementById('cliTel').value.trim();
     const end = document.getElementById('cliEnd').value.trim();
+    const cidade = document.getElementById('cliCidade').value.trim();
     const data = document.getElementById('orcData').value || hojeISO();
     const hora = document.getElementById('orcHora').value || '09:00';
     const obs = document.getElementById('orcObs').value.trim();
@@ -2921,7 +3115,7 @@
 
     const id = editandoId || ('orc_' + Date.now());
     const registro = {
-      id, nome, tel, end, data, hora, obs, desc, total, status,
+      id, nome, tel, end, cidade, data, hora, obs, desc, total, status,
       pago: status === 'concluido' ? pago : false,
       formaPagamento: formaRecebimento,
       itens: [...itensOrcamento],
@@ -2944,6 +3138,7 @@
         nome,
         tel: tel || (existente ? existente.tel : ''),
         end: end || (existente ? existente.end : ''),
+        cidade: cidade || (existente ? existente.cidade : ''),
         obs: (existente ? existente.obs : '') || '',
         updatedAt: Date.now()
       };
@@ -2958,7 +3153,7 @@
         categoria: 'recebimento',
         formaPagamento: formaRecebimento,
         data,
-        desc: `Serviço: ${nome} (${itensOrcamento.map(i => i.desc).join(', ')})`,
+        desc: `Serviço: ${nome}${cidade ? ' (' + cidade + ')' : ''} (${itensOrcamento.map(i => i.desc).join(', ')})`,
         valor: total
       };
     } else {
@@ -3003,7 +3198,7 @@
         categoria: 'recebimento',
         formaPagamento: pagInfo.formaPagamento,
         data: o.data,
-        desc: `Serviço: ${o.nome} (${(o.itens || []).map(i => i.desc).join(', ')})`,
+        desc: `Serviço: ${o.nome}${o.cidade ? ' (' + o.cidade + ')' : ''} (${(o.itens || []).map(i => i.desc).join(', ')})`,
         valor: o.total
       };
     } else {
@@ -3037,7 +3232,7 @@
       categoria: 'recebimento',
       formaPagamento: formaRecebimento,
       data: hojeISO(),
-      desc: `Serviço: ${o.nome} (${(o.itens || []).map(i => i.desc).join(', ')})`,
+      desc: `Serviço: ${o.nome}${o.cidade ? ' (' + o.cidade + ')' : ''} (${(o.itens || []).map(i => i.desc).join(', ')})`,
       valor: o.total
     };
 
@@ -3198,7 +3393,7 @@
       futBody.innerHTML = futurosLista.map(o => `
         <tr>
           <td style="white-space:nowrap;">${fmtDataBR(o.data)}<br><span style="font-size:0.7rem;color:var(--muted);">${o.hora || '09:00'}</span></td>
-          <td><strong>${o.nome}</strong><br><span style="font-size:0.72rem;color:var(--muted);">${(o.itens || []).map(i => i.desc).join(', ')}</span></td>
+          <td><strong>${o.nome}</strong>${o.cidade ? ` <span style="font-size:0.7rem;color:var(--accent);">(${o.cidade})</span>` : ''}<br><span style="font-size:0.72rem;color:var(--muted);">${(o.itens || []).map(i => i.desc).join(', ')}</span></td>
           <td class="num val-future" style="white-space:nowrap;">${fmtMoeda(o.total)}</td>
           <td style="text-align:right;">
             <button class="btn btn-sm btn-accent" onclick="darBaixaFuturo('${o.id}')" title="Confirmar pagamento no Caixa">Receber</button>
@@ -3304,7 +3499,7 @@
       return `
       <tr>
         <td>
-          <strong>${o.nome}</strong><br>
+          <strong>${o.nome}</strong>${o.cidade ? ` <span style="font-size:0.72rem;color:var(--accent);font-weight:700;">• ${o.cidade}</span>` : ''}<br>
           <span style="font-size:0.75rem;color:var(--muted);">${fmtDataBR(o.data)} às ${o.hora || '09:00'} • ${(o.itens || []).length} item(ns)</span>
           ${pagChip}
         </td>
@@ -3331,6 +3526,7 @@
     document.getElementById('cliNome').value = o.nome || '';
     document.getElementById('cliTel').value = o.tel || '';
     document.getElementById('cliEnd').value = o.end || '';
+    document.getElementById('cliCidade').value = o.cidade || '';
     document.getElementById('orcData').value = o.data || hojeISO();
     document.getElementById('orcHora').value = o.hora || '09:00';
     document.getElementById('orcDesc').value = o.desc ? fmtDecimalBR(o.desc) : '';
