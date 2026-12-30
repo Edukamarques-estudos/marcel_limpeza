@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="neon">
 <head>
@@ -297,13 +298,100 @@
 
     .sync-badge {
       font-size: 0.68rem;
-      padding: 4px 8px;
+      padding: 5px 9px;
       border-radius: 999px;
       font-weight: 800;
       white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s, opacity 0.15s;
     }
-    .sync-ok { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
-    .sync-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .sync-badge:active { transform: scale(0.96); }
+    .sync-ok { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .sync-warn { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+    .sync-err { background: var(--red-bg); color: var(--red); border-color: rgba(239, 68, 68, 0.4); }
+
+    /* Modal Customizado (Diagnóstico Firebase & Mensagens sem alert()) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(2px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 460px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      color: var(--text);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .modal-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .diag-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+    }
+    .diag-row strong { color: var(--text-strong); text-align: right; }
+    .code-snippet {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--accent);
+      white-space: pre-wrap;
+      margin: 8px 0;
+      user-select: all;
+    }
+
+    /* Toast discreto */
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--card);
+      color: var(--text-strong);
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.55);
+      z-index: 250;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
     /* Navigation Tabs com rolagem horizontal limpa no celular */
     .tabs {
@@ -407,7 +495,7 @@
       padding: 10px 11px;
       border: 1px solid var(--border-strong);
       border-radius: 8px;
-      font-size: 16px; /* Evita zoom automático no iOS/Android */
+      font-size: 16px;
       background: var(--surface-2);
       color: var(--text);
     }
@@ -444,7 +532,6 @@
         gap: 8px;
       }
 
-      /* No celular: Descrição ocupa linha inteira, Qtd + Valor + Botão ficam na linha de baixo */
       .grid-item-add {
         grid-template-columns: 76px 1fr auto;
         gap: 8px;
@@ -492,6 +579,27 @@
       cursor: pointer;
       text-decoration: none;
       margin-top: 4px;
+    }
+
+    .btn-gcal {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      padding: 3px 7px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .btn-gcal:hover {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+    .btn-gcal:active {
+      transform: scale(0.95);
     }
 
     .btn-whatsapp-hero {
@@ -983,9 +1091,27 @@
         <div id="notifList" class="notif-list"></div>
       </div>
     </div>
-    <span id="syncStatus" class="sync-badge sync-warn">Conectando...</span>
+    <button type="button" id="syncStatus" class="sync-badge sync-warn" onclick="abrirDiagnosticoSync()" title="Toque para ver detalhes da sincronização ou forçar atualização">Conectando...</button>
   </div>
 </header>
+
+<!-- Modal de Diagnóstico do Firebase / Sincronização -->
+<div id="diagModal" class="modal-backdrop" onclick="fecharDiagnosticoSync()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-title">
+      <span>Status da Sincronização (Firebase)</span>
+      <button type="button" class="btn btn-sm btn-outline" onclick="fecharDiagnosticoSync()">✕</button>
+    </div>
+    <div id="diagContent"></div>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button type="button" class="btn btn-accent" style="flex:1;" onclick="forcarSincronizacaoAgora()">↻ Sincronizar Agora</button>
+      <button type="button" class="btn btn-outline" onclick="fecharDiagnosticoSync()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast de Feedback Rápido -->
+<div id="toastMsg" class="toast-msg"></div>
 
 <nav class="tabs">
   <button class="tab-btn active" onclick="switchTab('orcamento', this)">Orçamento</button>
@@ -1516,6 +1642,14 @@
       <div class="card-title"><span>O Que Há de Novo</span></div>
 
       <div class="update-item">
+        <div class="update-date">SINCRONIZAÇÃO BLINDADA</div>
+        <div class="update-title">Diagnóstico Direto no Selo do Firebase</div>
+        <div class="update-desc">
+          Corrigimos o cache que fazia o selo mostrar <strong>"Offline"</strong> indevidamente. Agora o sistema ignora cache nas consultas ao banco, diferencia falta de internet de bloqueio de regras (401/403) e permite tocar no selo no topo para sincronizar na hora.
+        </div>
+      </div>
+
+      <div class="update-item">
         <div class="update-date">INSTALAÇÃO COMO APP (WEBAPK)</div>
         <div class="update-title">Aplicativo Nativo Sem Barra do Navegador</div>
         <div class="update-desc">
@@ -1528,14 +1662,6 @@
         <div class="update-title">Campo "Cidade" no Orçamento, Print & Maps</div>
         <div class="update-desc">
           Agora você pode informar a <strong>Cidade</strong> do atendimento ao lado do endereço. Ela aparece na <strong>Tela do Print</strong>, na imagem enviada pelo WhatsApp, fica salva no cadastro do cliente e é usada automaticamente no botão <strong>Maps</strong> da Agenda.
-        </div>
-      </div>
-
-      <div class="update-item">
-        <div class="update-date">VISUAL & SEGURANÇA</div>
-        <div class="update-title">Logo Circular Recortado & Marca d'Água Papel-Moeda</div>
-        <div class="update-desc">
-          O botão <strong>Enviar no WhatsApp</strong> exibe o emblema circular da Doutor Limpeza sem fundo quadrado, e a folha de orçamento traz marca d'água geométrica estilo papel-moeda na paleta oficial <strong>Verde, Preto e Cinza</strong>.
         </div>
       </div>
 
@@ -1580,7 +1706,18 @@
 </div>
 
 <script>
-  // ==================== PWA: GERAÇÃO DE ÍCONES PNG REAIS + MANIFESTO + SERVICE WORKER (MODO APK) ====================
+  // ==================== TOAST VISUAL (SUBSTITUI ALERTAS DESNECESSÁRIOS) ====================
+  let toastTimer = null;
+  function showToast(msg, ms = 3200) {
+    const el = document.getElementById('toastMsg');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+  }
+
+  // ==================== PWA: GERAÇÃO DE ÍCONES PNG REAIS + MANIFESTO + SERVICE WORKER ====================
   let deferredInstallPrompt = null;
 
   function gerarIconePngDataUrl(size) {
@@ -1672,19 +1809,14 @@
       if (linkEl) linkEl.href = manifestDataUrl;
     } catch (e) {}
 
+    // Service Worker nunca intercepta chamadas ao Firebase
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       const swCode = `
-        const CACHE_NAME = 'dr-limpeza-v2';
-        self.addEventListener('install', (event) => {
-          self.skipWaiting();
-        });
-        self.addEventListener('activate', (event) => {
-          event.waitUntil(self.clients.claim());
-        });
+        self.addEventListener('install', () => self.skipWaiting());
+        self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
         self.addEventListener('fetch', (event) => {
-          event.respondWith(
-            fetch(event.request).catch(() => caches.match(event.request))
-          );
+          if (event.request.url.includes('firebaseio.com')) return;
+          event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
         });
       `;
       const swDataUrl = 'data:application/javascript;charset=utf-8,' + encodeURIComponent(swCode);
@@ -1728,7 +1860,7 @@
   async function instalarAplicativo() {
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     if (isStandalone) {
-      alert('O aplicativo Doutor Limpeza já está instalado e rodando em modo app sem barra de navegador!');
+      showToast('O aplicativo Doutor Limpeza já está rodando em modo App!');
       return;
     }
 
@@ -1745,7 +1877,7 @@
     if (isIOS) {
       alert('Para instalar como App no iPhone/iPad:\n\n1. Abra este link no navegador Safari.\n2. Toque no botão Compartilhar (quadrado com seta para cima).\n3. Toque em "Adicionar à Tela de Início".');
     } else {
-      alert('Para instalar como Aplicativo (sem barra do Chrome):\n\n1. Abra este link no Google Chrome.\n2. Toque nos 3 pontinhos (⋮) no canto superior direito.\n3. Toque em "Instalar aplicativo" (aguarde ~5 segundos se aparecer "Adicionar à tela inicial" para o Chrome preparar o pacote do App).');
+      alert('Para instalar como Aplicativo (sem barra do Chrome):\n\n1. Abra este link no Google Chrome.\n2. Toque nos 3 pontinhos (⋮) no canto superior direito.\n3. Toque em "Instalar aplicativo".');
     }
   }
 
@@ -1839,7 +1971,29 @@
   const FIREBASE_DB_URL = "https://controle-contas-6fa7e-default-rtdb.firebaseio.com";
   const FIREBASE_NODE = "dr_limpeza";
 
-  // ==================== PRODUTOS / SERVIÇOS INICIAIS ====================
+  function getFirebaseAuthParam() {
+    const token = (localStorage.getItem('drlimpeza_fb_auth') || '').trim();
+    return token ? `auth=${encodeURIComponent(token)}` : '';
+  }
+
+  function buildFirebaseUrl(withTimestamp = false) {
+    const base = `${FIREBASE_DB_URL.replace(/\/$/, '')}/${FIREBASE_NODE}.json`;
+    const params = [];
+    const authParam = getFirebaseAuthParam();
+    if (authParam) params.push(authParam);
+    if (withTimestamp) params.push(`t=${Date.now()}`);
+    return params.length ? `${base}?${params.join('&')}` : base;
+  }
+
+  let syncDiagnostico = {
+    estado: 'Conectando...',
+    httpStatus: null,
+    detalhe: 'Aguardando primeira leitura...',
+    ultimaSincronizacao: null,
+    erroPermissao: false
+  };
+
+  // ==================== PRODUTOS / SERVIÇOS INICIAIS & ESTADO GLOBAL ====================
   const PRODUTOS_PADRAO = [
     { desc: 'Sofá 2 Lugares', val: 160, custo: 0 },
     { desc: 'Sofá 3 Lugares', val: 200, custo: 0 },
@@ -1862,7 +2016,6 @@
   const HORARIOS_AGENDA = ['08:00', '09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00'];
   const DIAS_SEMANA_CURTO = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
-  // ==================== ESTADO & STORAGE ====================
   let itensOrcamento = [];
   let editandoId = null;
   let agendaInicioSemana = getSegundaDaSemana(new Date());
@@ -1879,7 +2032,7 @@
   function toggleNotifDropdown(e) {
     if (e) e.stopPropagation();
     const dd = document.getElementById('notifDropdown');
-    dd.classList.toggle('open');
+    if (dd) dd.classList.toggle('open');
   }
 
   document.addEventListener('click', () => {
@@ -1925,7 +2078,8 @@
   async function abrirNotificacao(idx) {
     const lista = Array.isArray(dbData.notificacoes) ? dbData.notificacoes : [];
     const item = lista[idx];
-    document.getElementById('notifDropdown').classList.remove('open');
+    const dd = document.getElementById('notifDropdown');
+    if (dd) dd.classList.remove('open');
     if (!item) return;
     dbData.notificacoes.splice(idx, 1);
     renderNotificacoes();
@@ -1933,10 +2087,106 @@
     if (dbData.orcamentos && dbData.orcamentos[item.orcId]) {
       carregarOrcamento(item.orcId);
     } else {
-      alert('Este orçamento não foi encontrado no histórico.');
+      showToast('Este orçamento não foi encontrado no histórico.');
     }
   }
 
+  function abrirDiagnosticoSync() {
+    const modal = document.getElementById('diagModal');
+    const content = document.getElementById('diagContent');
+    if (!modal || !content) return;
+
+    const redeOnline = navigator.onLine !== false ? 'Sim (Conectado)' : 'Não (Sem internet)';
+    const ultSync = syncDiagnostico.ultimaSincronizacao
+      ? new Date(syncDiagnostico.ultimaSincronizacao).toLocaleTimeString('pt-BR')
+      : 'Ainda não sincronizado nesta sessão';
+
+    let ajudaRegrasHtml = '';
+    if (syncDiagnostico.erroPermissao) {
+      const regraJson = '{\n  "rules": {\n    "dr_limpeza": {\n      ".read": true,\n      ".write": true\n    }\n  }\n}';
+      const tokenSalvo = localStorage.getItem('drlimpeza_fb_auth') || '';
+      ajudaRegrasHtml = `
+        <div style="margin-top:10px;padding:10px;background:var(--red-bg);border:1px solid rgba(239,68,68,0.35);border-radius:8px;font-size:0.76rem;">
+          <strong style="color:var(--red);display:block;margin-bottom:4px;">Como liberar no Firebase Console (30s):</strong>
+          O modo de teste do Firebase expirou (HTTP 401). Abra <strong>Firebase Console → Realtime Database → Regras</strong>, cole o código abaixo e clique em <strong>Publicar</strong>:
+          <div id="fbRuleSnippet" class="code-snippet">${regraJson}</div>
+          <div style="display:flex;gap:6px;margin-top:6px;">
+            <button type="button" class="btn btn-sm btn-accent" style="flex:1;" onclick="copiarRegraFirebase()">Copiar Regras</button>
+            <a href="https://console.firebase.google.com/" target="_blank" rel="noopener" class="btn btn-sm btn-outline" style="flex:1;text-decoration:none;">Abrir Firebase ↗</a>
+          </div>
+          <div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(239,68,68,0.25);">
+            <label style="font-size:0.7rem;color:var(--text-soft);">Ou informe um Database Secret / Token (opcional):</label>
+            <div style="display:flex;gap:6px;margin-top:4px;">
+              <input type="text" id="fbAuthTokenInput" value="${tokenSalvo.replace(/"/g, '&quot;')}" placeholder="Cole o token aqui..." style="padding:6px 8px;font-size:0.78rem;">
+              <button type="button" class="btn btn-sm btn-primary" onclick="salvarTokenFirebase()">Salvar</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    content.innerHTML = `
+      <div class="diag-row"><span>Status Atual:</span><strong>${syncDiagnostico.estado}</strong></div>
+      <div class="diag-row"><span>Internet no Aparelho:</span><strong>${redeOnline}</strong></div>
+      <div class="diag-row"><span>Resposta HTTP:</span><strong>${syncDiagnostico.httpStatus || 'Sem resposta'}</strong></div>
+      <div class="diag-row"><span>Última Sincronização:</span><strong>${ultSync}</strong></div>
+      <div style="margin-top:8px;font-size:0.76rem;color:var(--text-soft);">${syncDiagnostico.detalhe}</div>
+      ${ajudaRegrasHtml}
+    `;
+    modal.classList.add('open');
+  }
+
+  function fecharDiagnosticoSync() {
+    const modal = document.getElementById('diagModal');
+    if (modal) modal.classList.remove('open');
+  }
+
+  function copiarRegraFirebase() {
+    const regra = '{\n  "rules": {\n    "dr_limpeza": {\n      ".read": true,\n      ".write": true\n    }\n  }\n}';
+    const ta = document.createElement('textarea');
+    ta.value = regra;
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('Regras copiadas! Cole na aba Regras do Firebase e publique.');
+    } catch (e) {
+      showToast('Selecione o texto acima e copie manualmente.');
+    }
+    document.body.removeChild(ta);
+  }
+
+  async function salvarTokenFirebase() {
+    const val = (document.getElementById('fbAuthTokenInput')?.value || '').trim();
+    if (val) {
+      localStorage.setItem('drlimpeza_fb_auth', val);
+    } else {
+      localStorage.removeItem('drlimpeza_fb_auth');
+    }
+    await forcarSincronizacaoAgora();
+  }
+
+  async function forcarSincronizacaoAgora() {
+    fecharDiagnosticoSync();
+    showToast('Sincronizando com o Firebase...');
+    await syncLoad();
+    if (syncDiagnostico.httpStatus === 200) {
+      showToast('Firebase sincronizado com sucesso!');
+    }
+  }
+
+  function renderTodasAsTelas() {
+    renderClientes();
+    renderProdutos();
+    renderFinanceiro();
+    renderAgenda();
+    renderNotificacoes();
+    if (document.getElementById('view-historico')?.classList.contains('active')) {
+      renderHistorico();
+    }
+  }
+
+  // ==================== LEMBRETES & NOTIFICAÇÕES ====================
   async function limparNotificacoes() {
     dbData.notificacoes = [];
     renderNotificacoes();
@@ -2039,6 +2289,7 @@
     }
   }
 
+  // ==================== DATAS & FORMATAÇÃO ====================
   function getSegundaDaSemana(d) {
     const dt = new Date(d.getFullYear(), d.getMonth(), d.getDate());
     const day = dt.getDay();
@@ -2067,6 +2318,7 @@
 
   const fmtMoeda = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const fmtDecimalBR = (v) => Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
   function parseMoedaBR(str) {
     if (typeof str === 'number') return isNaN(str) ? 0 : str;
     if (!str) return 0;
@@ -2080,6 +2332,7 @@
     const n = parseFloat(s);
     return isNaN(n) ? 0 : n;
   }
+
   function bindMoneyInputs() {
     document.querySelectorAll('.money-input').forEach(el => {
       if (el.dataset.moneyBound) return;
@@ -2092,13 +2345,14 @@
       });
     });
   }
+
   const fmtDataBR = (iso) => {
     if (!iso) return '--/--';
     const [y, m, d] = iso.split('-');
     return `${d}/${m}/${y.slice(2)}`;
   };
 
-  // ==================== ABRIR GOOGLE MAPS DIRETO NO APLICATIVO (ENDEREÇO + CIDADE) ====================
+  // ==================== ABRIR GOOGLE MAPS DIRETO NO APLICATIVO ====================
   function obterLocalizacaoCompletaOrcamento(o) {
     let end = (o && o.end) ? o.end.trim() : '';
     let cidade = (o && o.cidade) ? o.cidade.trim() : '';
@@ -2125,7 +2379,7 @@
     const o = (dbData.orcamentos || {})[orcId];
     const destino = obterLocalizacaoCompletaOrcamento(o);
     if (!destino) {
-      alert('Este cliente ainda não possui endereço ou cidade cadastrada. Edite o orçamento ou o cadastro do cliente para informar o local.');
+      showToast('Cliente sem endereço ou cidade cadastrada.');
       return;
     }
 
@@ -2150,6 +2404,48 @@
     } else {
       window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank');
     }
+  }
+
+  // ==================== CRIAR EVENTO NO GOOGLE AGENDA ====================
+  function abrirNoGoogleAgenda(e, orcId) {
+    if (e) e.stopPropagation();
+    const o = (dbData.orcamentos || {})[orcId];
+    if (!o) return;
+
+    const dataIso = o.data || hojeISO();
+    const horaStr = o.hora || '09:00';
+    const [y, m, d] = dataIso.split('-').map(Number);
+    const [hh, mm] = horaStr.split(':').map(Number);
+
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const inicio = new Date(y, m - 1, d, hh || 9, mm || 0, 0);
+    const fim = new Date(inicio.getTime() + 60 * 60 * 1000); // Duração padrão de 1 hora
+
+    const fmtGCalDate = (dt) =>
+      `${dt.getFullYear()}${pad2(dt.getMonth() + 1)}${pad2(dt.getDate())}T${pad2(dt.getHours())}${pad2(dt.getMinutes())}00`;
+
+    const datesParam = `${fmtGCalDate(inicio)}/${fmtGCalDate(fim)}`;
+    const servicos = (o.itens || []).map(i => `${i.qtd}x ${i.desc}`).join(', ') || 'Limpeza e Higienização';
+    const titulo = `Doutor Limpeza - ${o.nome || 'Cliente'}`;
+    const localCompleto = obterLocalizacaoCompletaOrcamento(o);
+
+    const detalhesLinhas = [
+      `Cliente: ${o.nome || 'Cliente'}`,
+      o.tel ? `WhatsApp/Tel: ${o.tel}` : '',
+      `Serviços: ${servicos}`,
+      `Valor Total: ${fmtMoeda(o.total)}`,
+      o.obs ? `Obs: ${o.obs}` : ''
+    ].filter(Boolean).join('\n');
+
+    const url =
+      `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+      `&text=${encodeURIComponent(titulo)}` +
+      `&dates=${datesParam}` +
+      `&details=${encodeURIComponent(detalhesLinhas)}` +
+      (localCompleto ? `&location=${encodeURIComponent(localCompleto)}` : '');
+
+    window.open(url, '_blank', 'noopener');
+    showToast('Abrindo Google Agenda com os dados do serviço...');
   }
 
   // ==================== AGENDA VISUAL & BLOQUEIOS ====================
@@ -2197,9 +2493,12 @@
 
     const iniStr = fmtDataBR(toISODate(dias[0]));
     const fimStr = fmtDataBR(toISODate(dias[dias.length - 1]));
-    document.getElementById('agendaSemanaTitulo').textContent = `${iniStr} a ${fimStr}`;
+    const tituloEl = document.getElementById('agendaSemanaTitulo');
+    if (tituloEl) tituloEl.textContent = `${iniStr} a ${fimStr}`;
 
     const tbl = document.getElementById('agendaGridTable');
+    if (!tbl) return;
+
     let html = `<thead><tr><th class="col-hora">Hora</th>`;
     dias.forEach(d => {
       const diaNome = DIAS_SEMANA_CURTO[d.getDay()];
@@ -2243,6 +2542,7 @@
     tbl.innerHTML = html;
 
     const tbody = document.getElementById('agendaAprovadosBody');
+    if (!tbody) return;
     const listaAprovados = Object.values(dbData.orcamentos || {})
       .filter(o => o.status === 'concluido')
       .sort((a, b) => `${a.data}_${a.hora || '09:00'}`.localeCompare(`${b.data}_${b.hora || '09:00'}`));
@@ -2258,6 +2558,9 @@
           <td>
             <strong>${o.nome}</strong>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn-gcal" onclick="abrirNoGoogleAgenda(event, '${o.id}')" title="Agendar no Google Agenda" aria-label="Agendar no Google Agenda">
+                <svg style="width:14px;height:14px;fill:currentColor;" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5v-5z"/></svg>
+              </button>
               <button type="button" class="btn-maps" onclick="abrirNoMaps(event, '${o.id}')" title="${localCompleto ? 'Abrir rota para: ' + localCompleto : 'Endereço não cadastrado'}">
                 <svg style="width:10px;height:10px;fill:currentColor;" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
                 Maps
@@ -2427,7 +2730,7 @@
       }
 
       if (copiou) {
-        alert('Imagem da agenda copiada! O WhatsApp será aberto — basta clicar na conversa e colar (Ctrl+V).');
+        showToast('Imagem da agenda copiada! Cole (Ctrl+V) no WhatsApp.');
       }
       window.open('https://wa.me/', '_blank');
     }, 'image/png');
@@ -2624,7 +2927,7 @@
     const cidade = document.getElementById('cadCliCidade').value.trim();
     const obs = document.getElementById('cadCliObs').value.trim();
 
-    if (!nome) return alert('Informe o nome do cliente.');
+    if (!nome) return showToast('Informe o nome do cliente.');
     if (!dbData.clientes || Array.isArray(dbData.clientes)) dbData.clientes = {};
 
     const id = editandoClienteId || normalizarChaveCliente(nome, tel);
@@ -2641,6 +2944,7 @@
     limparFormCliente();
     renderClientes();
     await syncSave();
+    showToast('Cliente salvo com sucesso!');
   }
 
   async function excluirCliente(id) {
@@ -2658,10 +2962,13 @@
   function renderProdutos() {
     const lista = dbData.atalhos || [];
     const sel = document.getElementById('selectProdutoCatalogo');
-    sel.innerHTML = `<option value="">-- Clique para escolher e incluir direto (${lista.length}) --</option>` +
-      lista.map((p, idx) => `<option value="${idx}">${p.desc} — ${fmtMoeda(p.val)}</option>`).join('');
+    if (sel) {
+      sel.innerHTML = `<option value="">-- Clique para escolher e incluir direto (${lista.length}) --</option>` +
+        lista.map((p, idx) => `<option value="${idx}">${p.desc} — ${fmtMoeda(p.val)}</option>`).join('');
+    }
 
     const tbody = document.getElementById('prodTableBody');
+    if (!tbody) return;
     if (lista.length === 0) {
       tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:14px;">Nenhum produto ou serviço cadastrado.</td></tr>';
       return;
@@ -2723,7 +3030,7 @@
     const desc = document.getElementById('cadProdNome').value.trim();
     const val = parseMoedaBR(document.getElementById('cadProdVal').value);
     const custo = parseMoedaBR(document.getElementById('cadProdCusto').value);
-    if (!desc || val <= 0) return alert('Preencha o nome e o valor cobrado do produto/serviço.');
+    if (!desc || val <= 0) return showToast('Preencha o nome e o valor cobrado do serviço.');
     if (!dbData.atalhos) dbData.atalhos = [];
     if (editandoProdIdx !== null && dbData.atalhos[editandoProdIdx]) {
       dbData.atalhos[editandoProdIdx] = { desc, val, custo };
@@ -2738,6 +3045,7 @@
     document.getElementById('cadProdCusto').value = '';
     renderProdutos();
     await syncSave();
+    showToast('Produto/serviço salvo!');
   }
 
   async function removerProduto(idx) {
@@ -2753,7 +3061,7 @@
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('view-' + tab).classList.add('active');
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
     if (tab === 'agenda') renderAgenda();
     if (tab === 'clientes') renderClientes();
     if (tab === 'produtos') renderProdutos();
@@ -2763,7 +3071,7 @@
 
   function togglePrintMode(enable) {
     if (enable && itensOrcamento.length === 0) {
-      return alert('Adicione pelo menos um item ao orçamento antes de gerar o print.');
+      return showToast('Adicione pelo menos um item ao orçamento antes de gerar o print.');
     }
     document.body.classList.toggle('print-mode', enable);
     document.getElementById('printDate').textContent = fmtDataBR(document.getElementById('orcData').value);
@@ -3176,7 +3484,7 @@
     const desc = descEl.value.trim();
     const qtd = parseInt(document.getElementById('itemQtd').value) || 1;
     const val = parseMoedaBR(document.getElementById('itemVal').value);
-    if (!desc || val <= 0) return alert('Escolha um serviço na lista ou preencha a descrição e o valor.');
+    if (!desc || val <= 0) return showToast('Escolha um serviço na lista ou preencha a descrição e o valor.');
     const catMatch = (dbData.atalhos || []).find(p => p.desc.toLowerCase() === desc.toLowerCase());
     const custo = descEl.dataset.custo !== undefined && descEl.dataset.custo !== ''
       ? Number(descEl.dataset.custo)
@@ -3196,17 +3504,17 @@
     const novaDesc = prompt('Editar descrição do serviço/item:', item.desc);
     if (novaDesc === null) return;
     const descLimpa = novaDesc.trim();
-    if (!descLimpa) return alert('A descrição não pode ficar vazia.');
+    if (!descLimpa) return showToast('A descrição não pode ficar vazia.');
 
     const novaQtdStr = prompt('Editar quantidade:', String(item.qtd));
     if (novaQtdStr === null) return;
     const novaQtd = parseInt(novaQtdStr, 10);
-    if (isNaN(novaQtd) || novaQtd <= 0) return alert('Informe uma quantidade válida.');
+    if (isNaN(novaQtd) || novaQtd <= 0) return showToast('Informe uma quantidade válida.');
 
     const novoValStr = prompt('Editar valor unitário (R$):', fmtDecimalBR(item.val));
     if (novoValStr === null) return;
     const novoVal = parseMoedaBR(novoValStr);
-    if (novoVal <= 0) return alert('Informe um valor unitário válido.');
+    if (novoVal <= 0) return showToast('Informe um valor unitário válido.');
 
     itensOrcamento[idx] = {
       ...item,
@@ -3230,6 +3538,7 @@
 
   function renderItens() {
     const tbody = document.getElementById('orcItensBody');
+    if (!tbody) return;
     if (itensOrcamento.length === 0) {
       tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:14px;">Nenhum item adicionado ainda.</td></tr>';
     } else {
@@ -3306,7 +3615,7 @@
   }
 
   async function salvarOrcamento(status) {
-    if (itensOrcamento.length === 0) return alert('Adicione itens antes de salvar.');
+    if (itensOrcamento.length === 0) return showToast('Adicione itens antes de salvar.');
     const nome = document.getElementById('cliNome').value.trim() || 'Cliente Avulso';
     const tel = document.getElementById('cliTel').value.trim();
     const end = document.getElementById('cliEnd').value.trim();
@@ -3382,11 +3691,11 @@
     renderAgenda();
     renderFinanceiro();
     if (status === 'concluido') {
-      alert(pago
-        ? `Orçamento APROVADO! Agendado (${fmtDataBR(data)} às ${hora}) e lançado no CAIXA (${formaRecebimento}).`
-        : `Orçamento APROVADO! Agendado (${fmtDataBR(data)} às ${hora}) e lançado em FUTUROS (A Receber).`);
+      showToast(pago
+        ? `Aprovado (${fmtDataBR(data)} às ${hora}) e lançado no CAIXA (${formaRecebimento}).`
+        : `Aprovado (${fmtDataBR(data)} às ${hora}) e lançado em FUTUROS.`);
     } else {
-      alert('Orçamento salvo como ABERTO (ainda não ocupa horário na agenda).');
+      showToast('Orçamento salvo como ABERTO.');
     }
     novoOrcamento();
   }
@@ -3422,9 +3731,9 @@
     renderHistorico();
     renderAgenda();
     renderFinanceiro();
-    alert(pagInfo.pago
+    showToast(pagInfo.pago
       ? `Orçamento de ${o.nome} APROVADO (${pagInfo.formaPagamento}) e lançado no Caixa!`
-      : `Orçamento de ${o.nome} APROVADO e lançado em Futuros (A Receber)!`);
+      : `Orçamento de ${o.nome} APROVADO e lançado em Futuros!`);
   }
 
   async function darBaixaFuturo(id) {
@@ -3451,7 +3760,7 @@
     await syncSave();
     renderFinanceiro();
     renderHistorico();
-    alert(`Recebimento de ${fmtMoeda(o.total)} (${o.nome}) confirmado no Caixa (${formaRecebimento})!`);
+    showToast(`Recebimento de ${fmtMoeda(o.total)} (${o.nome}) confirmado no Caixa (${formaRecebimento})!`);
   }
 
   // ==================== CAIXA (SOMENTE PAGOS), FUTUROS & FORMAS DE PAGAMENTO ====================
@@ -3502,10 +3811,10 @@
   async function adicionarFormaPagamento() {
     const input = document.getElementById('novaFormaPagInput');
     const nome = input.value.trim();
-    if (!nome) return alert('Digite o nome da forma de pagamento/recebimento.');
+    if (!nome) return showToast('Digite o nome da forma de pagamento/recebimento.');
     const formas = getFormasPagamento();
     if (formas.some(f => f.toLowerCase() === nome.toLowerCase())) {
-      return alert('Esta forma de pagamento já está cadastrada.');
+      return showToast('Esta forma de pagamento já está cadastrada.');
     }
     formas.push(nome);
     input.value = '';
@@ -3515,7 +3824,7 @@
 
   async function removerFormaPagamento(idx) {
     const formas = getFormasPagamento();
-    if (formas.length <= 1) return alert('Mantenha pelo menos uma forma de pagamento cadastrada.');
+    if (formas.length <= 1) return showToast('Mantenha pelo menos uma forma de pagamento cadastrada.');
     const nome = formas[idx];
     if (!confirm(`Remover "${nome}" das formas de pagamento?`)) return;
     formas.splice(idx, 1);
@@ -3529,7 +3838,7 @@
     const formaPagamento = document.getElementById('finFormaPag').value || getFormasPagamento()[0] || 'Pix';
     const data = document.getElementById('finData').value || hojeISO();
 
-    if (!desc || valor <= 0) return alert('Informe o nome da mercadoria comprada e um valor válido.');
+    if (!desc || valor <= 0) return showToast('Informe o nome da mercadoria comprada e um valor válido.');
 
     const id = 'fin_' + Date.now();
     dbData.lancamentos[id] = {
@@ -3547,6 +3856,7 @@
 
     await syncSave();
     renderFinanceiro();
+    showToast('Compra registrada no Caixa!');
   }
 
   async function alterarFormaPagamentoLancamento(id) {
@@ -3599,19 +3909,21 @@
     document.getElementById('futurosCount').textContent = futurosLista.length;
 
     const futBody = document.getElementById('futurosTableBody');
-    if (futurosLista.length === 0) {
-      futBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:12px;">Nenhum valor pendente em Futuros.</td></tr>';
-    } else {
-      futBody.innerHTML = futurosLista.map(o => `
-        <tr>
-          <td style="white-space:nowrap;">${fmtDataBR(o.data)}<br><span style="font-size:0.7rem;color:var(--muted);">${o.hora || '09:00'}</span></td>
-          <td><strong>${o.nome}</strong>${o.cidade ? ` <span style="font-size:0.7rem;color:var(--accent);">(${o.cidade})</span>` : ''}<br><span style="font-size:0.72rem;color:var(--muted);">${(o.itens || []).map(i => i.desc).join(', ')}</span></td>
-          <td class="num val-future" style="white-space:nowrap;">${fmtMoeda(o.total)}</td>
-          <td style="text-align:right;">
-            <button class="btn btn-sm btn-accent" onclick="darBaixaFuturo('${o.id}')" title="Confirmar pagamento no Caixa">Receber</button>
-          </td>
-        </tr>
-      `).join('');
+    if (futBody) {
+      if (futurosLista.length === 0) {
+        futBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:12px;">Nenhum valor pendente em Futuros.</td></tr>';
+      } else {
+        futBody.innerHTML = futurosLista.map(o => `
+          <tr>
+            <td style="white-space:nowrap;">${fmtDataBR(o.data)}<br><span style="font-size:0.7rem;color:var(--muted);">${o.hora || '09:00'}</span></td>
+            <td><strong>${o.nome}</strong>${o.cidade ? ` <span style="font-size:0.7rem;color:var(--accent);">(${o.cidade})</span>` : ''}<br><span style="font-size:0.72rem;color:var(--muted);">${(o.itens || []).map(i => i.desc).join(', ')}</span></td>
+            <td class="num val-future" style="white-space:nowrap;">${fmtMoeda(o.total)}</td>
+            <td style="text-align:right;">
+              <button class="btn btn-sm btn-accent" onclick="darBaixaFuturo('${o.id}')" title="Confirmar pagamento no Caixa">Receber</button>
+            </td>
+          </tr>
+        `).join('');
+      }
     }
 
     const dataIni = document.getElementById('filtroDataIni').value;
@@ -3654,17 +3966,20 @@
 
     const resumoBox = document.getElementById('resumoPorFormaPag');
     const entradasPorForma = Object.entries(porFormaReceita);
-    if (entradasPorForma.length > 0) {
-      resumoBox.innerHTML = entradasPorForma.map(([forma, totalForma]) => `
-        <div class="resumo-pag-pill">
-          <span style="color:var(--muted);">${forma}:</span> <strong style="color:var(--accent);">${fmtMoeda(totalForma)}</strong>
-        </div>
-      `).join('');
-    } else {
-      resumoBox.innerHTML = '';
+    if (resumoBox) {
+      if (entradasPorForma.length > 0) {
+        resumoBox.innerHTML = entradasPorForma.map(([forma, totalForma]) => `
+          <div class="resumo-pag-pill">
+            <span style="color:var(--muted);">${forma}:</span> <strong style="color:var(--accent);">${fmtMoeda(totalForma)}</strong>
+          </div>
+        `).join('');
+      } else {
+        resumoBox.innerHTML = '';
+      }
     }
 
     const tbody = document.getElementById('finTableBody');
+    if (!tbody) return;
     if (lista.length === 0) {
       tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:14px;">Nenhuma movimentação paga encontrada para os filtros selecionados.</td></tr>';
       return;
@@ -3696,6 +4011,7 @@
     const lista = Object.values(dbData.orcamentos || {})
       .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
     const tbody = document.getElementById('histTableBody');
+    if (!tbody) return;
     if (lista.length === 0) {
       tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:14px;">Nenhum orçamento salvo.</td></tr>';
       return;
@@ -3762,7 +4078,7 @@
     renderFinanceiro();
   }
 
-  // ==================== FIREBASE REST SYNC ====================
+  // ==================== FIREBASE REST SYNC (ANTI-CACHE E ERROS ISOLADOS) ====================
   async function syncLoad() {
     const local = localStorage.getItem('drlimpeza_data');
     if (local) {
@@ -3780,27 +4096,28 @@
       } catch (e) {}
     }
 
-    renderClientes();
-    renderProdutos();
-    renderFinanceiro();
-    renderAgenda();
-    renderNotificacoes();
+    renderTodasAsTelas();
     verificarLembretesAgendados(false);
 
     const url = FIREBASE_DB_URL.replace(/\/$/, '');
-    const badge = document.getElementById('syncStatus');
     if (!url) {
-      badge.textContent = 'Local';
-      badge.className = 'sync-badge sync-warn';
+      atualizarSeloSync('Local', 'sync-warn');
       return;
     }
 
+    let statusCapturado = null;
     try {
-      badge.textContent = 'Sincronizando...';
-      const res = await fetch(`${url}/${FIREBASE_NODE}.json`);
-      if (!res.ok) throw new Error('Erro HTTP');
+      atualizarSeloSync('Sincronizando...', 'sync-warn');
+      const res = await fetch(buildFirebaseUrl(true), {
+        method: 'GET',
+        cache: 'no-store'
+      });
+      statusCapturado = res.status;
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
       const remote = await res.json();
-      if (remote) {
+      if (remote && typeof remote === 'object') {
         dbData = {
           orcamentos: remote.orcamentos || {},
           lancamentos: remote.lancamentos || {},
@@ -3811,42 +4128,129 @@
           formasPagamento: Array.isArray(remote.formasPagamento) && remote.formasPagamento.length > 0 ? remote.formasPagamento : dbData.formasPagamento
         };
         localStorage.setItem('drlimpeza_data', JSON.stringify(dbData));
-        renderClientes();
-        renderProdutos();
-        renderFinanceiro();
-        renderAgenda();
-        renderNotificacoes();
-        verificarLembretesAgendados(true);
       }
-      badge.textContent = 'Firebase OK';
-      badge.className = 'sync-badge sync-ok';
+
+      syncDiagnostico = {
+        estado: 'Firebase OK',
+        httpStatus: 200,
+        detalhe: 'Dados sincronizados normalmente com a nuvem.',
+        ultimaSincronizacao: Date.now(),
+        erroPermissao: false
+      };
+      atualizarSeloSync('Firebase OK', 'sync-ok');
     } catch (e) {
-      badge.textContent = 'Offline';
-      badge.className = 'sync-badge sync-warn';
+      const info = classificarErroFirebase(e, statusCapturado);
+      syncDiagnostico = {
+        estado: info.label,
+        httpStatus: statusCapturado,
+        detalhe: info.detalhe,
+        ultimaSincronizacao: syncDiagnostico.ultimaSincronizacao,
+        erroPermissao: info.erroPermissao
+      };
+      atualizarSeloSync(info.label, info.css);
+      if (info.erroPermissao) {
+        console.warn('Firebase aguardando permissão nas regras (HTTP ' + statusCapturado + ').');
+      } else {
+        console.warn('Falha syncLoad Firebase:', e);
+      }
+      return;
     }
+
+    renderTodasAsTelas();
+    verificarLembretesAgendados(true);
   }
 
   async function syncSave() {
     localStorage.setItem('drlimpeza_data', JSON.stringify(dbData));
     const url = FIREBASE_DB_URL.replace(/\/$/, '');
-    const badge = document.getElementById('syncStatus');
     if (!url) return;
 
+    let statusCapturado = null;
     try {
-      badge.textContent = 'Salvando...';
-      const res = await fetch(`${url}/${FIREBASE_NODE}.json`, {
+      atualizarSeloSync('Salvando...', 'sync-warn');
+      const res = await fetch(buildFirebaseUrl(false), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(dbData)
       });
-      if (!res.ok) throw new Error('Erro');
-      badge.textContent = 'Firebase OK';
-      badge.className = 'sync-badge sync-ok';
+      statusCapturado = res.status;
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      syncDiagnostico = {
+        estado: 'Firebase OK',
+        httpStatus: 200,
+        detalhe: 'Alterações salvas na nuvem com sucesso.',
+        ultimaSincronizacao: Date.now(),
+        erroPermissao: false
+      };
+      atualizarSeloSync('Firebase OK', 'sync-ok');
     } catch (e) {
-      badge.textContent = 'Offline';
-      badge.className = 'sync-badge sync-warn';
+      const info = classificarErroFirebase(e, statusCapturado);
+      syncDiagnostico = {
+        estado: info.label,
+        httpStatus: statusCapturado,
+        detalhe: info.detalhe,
+        ultimaSincronizacao: syncDiagnostico.ultimaSincronizacao,
+        erroPermissao: info.erroPermissao
+      };
+      atualizarSeloSync(info.label, info.css);
+      if (info.erroPermissao) {
+        showToast('Salvo no aparelho. Libere as regras no Firebase para enviar à nuvem.');
+      } else {
+        console.warn('Falha syncSave Firebase:', e);
+      }
     }
   }
+
+  // ==================== DIAGNÓSTICO E CONTROLE DO SELO FIREBASE ====================
+  function atualizarSeloSync(texto, classeCss) {
+    const badge = document.getElementById('syncStatus');
+    if (!badge) return;
+    badge.textContent = texto;
+    badge.className = 'sync-badge ' + classeCss;
+  }
+
+  function classificarErroFirebase(err, httpStatus) {
+    if (httpStatus === 401 || httpStatus === 403) {
+      return {
+        label: `Bloqueado (${httpStatus})`,
+        css: 'sync-err',
+        detalhe: 'As regras de leitura/escrita do Firebase Realtime Database expiraram ou estão bloqueadas.',
+        erroPermissao: true
+      };
+    }
+    if (httpStatus && httpStatus >= 400) {
+      return {
+        label: `Erro HTTP ${httpStatus}`,
+        css: 'sync-err',
+        detalhe: `O servidor do Firebase retornou o código HTTP ${httpStatus}.`,
+        erroPermissao: false
+      };
+    }
+    const semRede = navigator.onLine === false || (err && err.name === 'TypeError');
+    if (semRede) {
+      return {
+        label: 'Offline',
+        css: 'sync-warn',
+        detalhe: 'Sem conexão com a internet ou falha de rede ao alcançar o Firebase.',
+        erroPermissao: false
+      };
+    }
+    return {
+      label: 'Erro Sync',
+      css: 'sync-err',
+      detalhe: err ? String(err.message || err) : 'Falha desconhecida na sincronização.',
+      erroPermissao: false
+    };
+  }
+
+  window.addEventListener('online', () => syncLoad());
+  window.addEventListener('offline', () => {
+    syncDiagnostico.estado = 'Offline';
+    syncDiagnostico.detalhe = 'O aparelho está sem conexão com a internet.';
+    atualizarSeloSync('Offline', 'sync-warn');
+  });
 
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) syncLoad();
